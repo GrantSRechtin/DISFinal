@@ -2557,7 +2557,7 @@ MonoBehaviour:
   - {fileID: 5600316351025218323}
   - {fileID: 3784219352139102698}
   - {fileID: 2301112331601099367}
-  canisterChangeClip: {fileID: 0}
+  canisterChangeClip: {fileID: 8300000, guid: 2f18bc878cc7d4b239b037b6cc5a383f, type: 3}
 --- !u!1 &6508718093670166068
 GameObject:
   m_ObjectHideFlags: 0
