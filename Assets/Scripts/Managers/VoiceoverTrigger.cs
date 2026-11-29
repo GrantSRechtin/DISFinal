@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 
 public class VoiceoverTrigger : MonoBehaviour
 {
+    public event Action Activated;
     [SerializeField] private AudioClip voiceoverClip;
     [SerializeField] private bool doorOpener;
 
@@ -12,7 +14,16 @@ public class VoiceoverTrigger : MonoBehaviour
             return;
         }
 
-        SoundFXManager.instance.QueueVoiceover2D(voiceoverClip);
+        Action onComplete = doorOpener ? new Action(OnVoiceoverComplete) : null;
+        SoundFXManager.instance.QueueVoiceover2D(voiceoverClip, onComplete);
         gameObject.SetActive(false);
+    }
+
+    private void OnVoiceoverComplete()
+    {
+        if (this != null)
+        {
+            Activated?.Invoke();
+        }
     }
 }

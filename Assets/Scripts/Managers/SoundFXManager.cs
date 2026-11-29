@@ -1,5 +1,6 @@
 //AI Generated Code file with Copilot in VSCode.
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -30,9 +31,15 @@ public class SoundFXManager : MonoBehaviour
     [SerializeField] private string voiceoverVolumeParameter = "VoiceoverVolume";
 
     private readonly List<PooledVoice> voices = new List<PooledVoice>();
-    private readonly Queue<AudioClip> queuedVoiceovers = new Queue<AudioClip>();
+    private readonly Queue<QueuedVoiceover> queuedVoiceovers = new Queue<QueuedVoiceover>();
     private AudioSource musicSource;
     private bool isPlayingQueuedVoiceover;
+
+    private sealed class QueuedVoiceover
+    {
+        public AudioClip clip;
+        public Action onComplete;
+    }
 
     private sealed class PooledVoice
     {
@@ -144,7 +151,7 @@ public class SoundFXManager : MonoBehaviour
         voice.source.Play();
     }
 
-    public void QueueVoiceover2D(AudioClip clip)
+    public void QueueVoiceover2D(AudioClip clip, Action onComplete = null)
     {
         if (clip == null)
         {
@@ -152,7 +159,11 @@ public class SoundFXManager : MonoBehaviour
             return;
         }
 
-        queuedVoiceovers.Enqueue(clip);
+        queuedVoiceovers.Enqueue(new QueuedVoiceover
+        {
+            clip = clip,
+            onComplete = onComplete
+        });
         if (isPlayingQueuedVoiceover)
         {
             return;
@@ -166,7 +177,8 @@ public class SoundFXManager : MonoBehaviour
     {
         while (queuedVoiceovers.Count > 0)
         {
-            PooledVoice voice = PlayVoiceover2DImmediately(queuedVoiceovers.Dequeue(), 1f);
+            QueuedVoiceover queuedVoiceover = queuedVoiceovers.Dequeue();
+            PooledVoice voice = PlayVoiceover2DImmediately(queuedVoiceover.clip, 1f);
             if (voice == null)
             {
                 continue;
@@ -178,6 +190,7 @@ public class SoundFXManager : MonoBehaviour
                 yield return null;
             }
 
+            queuedVoiceover.onComplete?.Invoke();
         }
 
         isPlayingQueuedVoiceover = false;
