@@ -56,9 +56,12 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
     public void CheckDeselect()
     {
         GravityController instance = GravityController.Instance;
-        GravLink link = instance.gravLinks[instance.currentLinkNum];
 
-        if (LinkNums.Count > 0 || link.gravitizables.Count > 0) return;
+        if (LinkNums.Count > 0) return;
+        foreach (GravLink link in instance.gravLinks)
+        {
+            if (link.gravitizables.Contains(this)) return;
+        }
         
         IsSelected = false;
         SetFrame(Color.white, false);

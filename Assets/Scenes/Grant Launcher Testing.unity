@@ -1090,6 +1090,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GravitizableBase
   IsTimeStopped: 0
   frame: {fileID: 169296722}
+  weight: 1
 --- !u!1 &660202857
 GameObject:
   m_ObjectHideFlags: 0
@@ -2698,6 +2699,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GravitizableBase
   IsTimeStopped: 0
   frame: {fileID: 151777846}
+  weight: 1
 --- !u!1001 &1354988341
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2894,6 +2896,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GravitizableBase
   IsTimeStopped: 0
   frame: {fileID: 1798371432}
+  weight: 1
 --- !u!1 &1567473894 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2680440696939608791, guid: 2225a3abe4b647046b6e732ebf5af175, type: 3}
@@ -3329,6 +3332,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GravitizableBase
   IsTimeStopped: 0
   frame: {fileID: 1567473894}
+  weight: 1
 --- !u!1001 &1787564141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3530,6 +3534,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SingleAnchorGravitizable
   IsTimeStopped: 0
   frame: {fileID: 664859632}
+  weight: 1
   anchorPosition: {fileID: 810182436}
 --- !u!1001 &1898634088
 PrefabInstance:
@@ -3898,6 +3903,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GravitizableBase
   IsTimeStopped: 0
   frame: {fileID: 1327270256}
+  weight: 1
 --- !u!223 &613855440725571789
 Canvas:
   m_ObjectHideFlags: 0
@@ -4117,6 +4123,34 @@ PrefabInstance:
     - target: {fileID: 3824676459722473629, guid: 78e2e27259269834b9dde97885670f66, type: 3}
       propertyPath: m_Name
       value: GravityController
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: gravitationalForce
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot1Capabilities.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot1Capabilities.Array.data[1]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot2Capabilities.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot2Capabilities.Array.data[1]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot3Capabilities.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot3Capabilities.Array.data[1]'
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

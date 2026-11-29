@@ -2557,6 +2557,7 @@ MonoBehaviour:
   - {fileID: 5600316351025218323}
   - {fileID: 3784219352139102698}
   - {fileID: 2301112331601099367}
+  canisterChangeClip: {fileID: 0}
 --- !u!1 &6508718093670166068
 GameObject:
   m_ObjectHideFlags: 0
@@ -3349,7 +3350,7 @@ GameObject:
   - component: {fileID: 6253267721126450838}
   m_Layer: 0
   m_Name: Body
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

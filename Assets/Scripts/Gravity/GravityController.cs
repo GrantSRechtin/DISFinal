@@ -7,6 +7,7 @@ public class GravityController : RewindableBase
 {
     private static GravityController _instance;
 
+    // 
     public static GravityController Instance
     {
         get
@@ -149,20 +150,26 @@ public class GravityController : RewindableBase
         GravLinksChanged?.Invoke();
     }
 
-    public void StartCurrentLink(IGravitizable gravitizableA, Vector3 anchorPoint)
+    // ---- Link Starting ----
+
+    public void PlayerStartCurrentMode(IGravitizable gravitizableB, Vector3 anchorPoint)
     {
-        if (!gravLinks[currentLinkNum].linkControllable) return;
+        if (gravLinks[currentLinkNum].linkControllable) StartCurrentLink(gravitizableB, anchorPoint);
+    }
 
-        ClearCurrentLink();
+    public void StartCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => StartLink(currentLinkNum, gravitizableB, anchorPoint);
+    public void StartLink(int linkNum, IGravitizable gravitizableA, Vector3 anchorPoint)
+    {
+        ClearLink(linkNum);
 
-        SelectionStyle style = gravLinks[currentLinkNum].style;
+        SelectionStyle style = gravLinks[linkNum].style;
 
-        gravLinks[currentLinkNum].gravitizables.Add(gravitizableA);
+        gravLinks[linkNum].gravitizables.Add(gravitizableA);
 
         gravitizableA.Select(style);
-        gravitizableA.SetAnchor(anchorPoint, currentLinkNum);
+        gravitizableA.SetAnchor(anchorPoint, linkNum);
 
-        SelectionLine lineScript = gravLinks[currentLinkNum].line.GetComponent<SelectionLine>();
+        SelectionLine lineScript = gravLinks[linkNum].line.GetComponent<SelectionLine>();
         lineScript.a = gravitizableA;
         lineScript.head = head;
         lineScript.GetComponent<LineRenderer>().enabled = true;
@@ -170,40 +177,55 @@ public class GravityController : RewindableBase
         GravLinksChanged?.Invoke();
     }
 
-    public void EndCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint)
+    // ---- Link Ending ----
+
+    public void PlayerEndCurrentMode(IGravitizable gravitizableB, Vector3 anchorPoint)
     {
-        if (!gravLinks[currentLinkNum].linkControllable) return;
+        if (gravLinks[currentLinkNum].linkControllable) EndCurrentLink(gravitizableB, anchorPoint);
+    }
 
-        SelectionStyle style = gravLinks[currentLinkNum].style;
+    public void EndCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => EndLink(currentLinkNum, gravitizableB, anchorPoint);
+    public void EndLink(int linkNum, IGravitizable gravitizableB, Vector3 anchorPoint)
+    {
+        SelectionStyle style = gravLinks[linkNum].style;
 
-        gravLinks[currentLinkNum].gravitizables.Add(gravitizableB);
+        gravLinks[linkNum].gravitizables.Add(gravitizableB);
         
         gravitizableB.Select(style);
-        gravitizableB.SetAnchor(anchorPoint, currentLinkNum);
-        gravitizableB.Connect(gravLinks[currentLinkNum].gravitizables[0], currentLinkNum);
+        gravitizableB.SetAnchor(anchorPoint, linkNum);
+        gravitizableB.Connect(gravLinks[linkNum].gravitizables[0], linkNum);
 
-        SelectionLine lineScript = gravLinks[currentLinkNum].line.GetComponent<SelectionLine>();
+        SelectionLine lineScript = gravLinks[linkNum].line.GetComponent<SelectionLine>();
         lineScript.b = gravitizableB;
 
         GravLinksChanged?.Invoke();
     }
 
-    public void SetCurrentLinkMode(GravityMode newMode)
-    {       
-        if (!gravLinks[currentLinkNum].Active() || !gravLinks[currentLinkNum].modeControllable) return;
+    // ---- Link Mode Setting ----
 
-        gravLinks[currentLinkNum].mode = newMode;
+    public void PlayerSetCurrentLinkMode(GravityMode newMode)
+    {
+        if (gravLinks[currentLinkNum].modeControllable) SetCurrentLinkMode(newMode);
+    }
+
+    public void SetCurrentLinkMode(GravityMode newMode) => SetLinkMode(currentLinkNum, newMode);
+    public void SetLinkMode(int linkNum, GravityMode newMode)
+    {
+        if (!gravLinks[linkNum].Active()) return;
+
+        gravLinks[linkNum].mode = newMode;
 
         GravLinksChanged?.Invoke();
     }
 
-    public void ClearCurrentLink()
-    {
-        if (!gravLinks[currentLinkNum].linkControllable) return;
+    // ---- Link Clearing ----
 
-        ClearLink(currentLinkNum);
+    public void PlayerClearCurrentLink()
+    {
+        if (gravLinks[currentLinkNum].linkControllable) ClearCurrentLink();
     }
 
+    public void ClearCurrentLink() => ClearLink(currentLinkNum);
     public void ClearLink(int linkNum)
     {
         foreach (IGravitizable gravitizable in gravLinks[linkNum].gravitizables)
