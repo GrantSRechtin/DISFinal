@@ -40,12 +40,12 @@ public class PlayerActions : MonoBehaviour
     // Press: start a new pair
     void OnSelectPressed()
     {
-        GravityController.Instance.ClearCurrentLink();
+        GravityController.Instance.PlayerClearCurrentLink();
 
         IGravitizable gravitizableA = Utils.RaycastForGravitizable(head, isHolding: playerHold.IsHolding);
         if (gravitizableA == null) { return; }
 
-        GravityController.Instance.StartCurrentLink(gravitizableA, RaycastPoint());
+        GravityController.Instance.PlayerStartCurrentMode(gravitizableA, RaycastPoint());
     }
 
     // Release: finish the pair, or cancel it
@@ -59,22 +59,22 @@ public class PlayerActions : MonoBehaviour
         IGravitizable gravitizableB = Utils.RaycastForGravitizable(head, isHolding: playerHold.IsHolding);
         if (gravitizableB == null || ReferenceEquals(gravitizableB, currentLink.gravitizables[0]))
         {
-            GravityController.Instance.ClearCurrentLink();
+            GravityController.Instance.PlayerClearCurrentLink();
             return;
         }
 
-        GravityController.Instance.EndCurrentLink(gravitizableB, RaycastPoint());
+        GravityController.Instance.PlayerEndCurrentMode(gravitizableB, RaycastPoint());
     }
 
     // Scroll up = Push, scroll down = Pull. Ignored by the object if it isn't linked.
     void OnGravityControl(float direction)
     {
-        GravityController.Instance.SetCurrentLinkMode(direction > 0f ? GravityMode.Push : GravityMode.Pull);
+        GravityController.Instance.PlayerSetCurrentLinkMode(direction > 0f ? GravityMode.Push : GravityMode.Pull);
     }
 
     void OnGravityRelease()
     {
-        GravityController.Instance.SetCurrentLinkMode(GravityMode.None);
+        GravityController.Instance.PlayerSetCurrentLinkMode(GravityMode.None);
     }
 
     void OnChangeCurrentLink(int newLinkNum)
