@@ -7,6 +7,7 @@ public class GravityController : RewindableBase
 {
     private static GravityController _instance;
 
+    // 
     public static GravityController Instance
     {
         get
@@ -159,7 +160,7 @@ public class GravityController : RewindableBase
     public void StartCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => StartLink(currentLinkNum, gravitizableB, anchorPoint);
     public void StartLink(int linkNum, IGravitizable gravitizableA, Vector3 anchorPoint)
     {
-        ClearCurrentLink();
+        ClearLink(linkNum);
 
         SelectionStyle style = gravLinks[linkNum].style;
 
