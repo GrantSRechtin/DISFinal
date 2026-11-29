@@ -72,7 +72,7 @@ public class DoorOpen : MonoBehaviour
         MoveDoorTo(closedPosition, false);
     }
 
-    void PlayDoorGrindingSound()
+    void PlayDoorSound()
     {
         if (stoneGrindingClip != null && SoundFXManager.instance != null)
         {
@@ -96,7 +96,7 @@ public class DoorOpen : MonoBehaviour
         Vector3 startPosition = transform.position;
         if (startPosition != targetPosition)
         {
-            PlayDoorGrindingSound();
+            PlayDoorSound();
         }
 
         const float duration = 1f;

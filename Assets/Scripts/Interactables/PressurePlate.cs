@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class PressurePlate : MonoBehaviour
@@ -8,8 +9,12 @@ public class PressurePlate : MonoBehaviour
     public float pressDepth = 0.1f;
     [SerializeField] Transform plateToMove;
     [SerializeField] float requiredWeight =2f;
+    [SerializeField] AudioClip plateGrindingClip;
     Vector3 originalPosition;
     Vector3 pressedPosition;
+    Coroutine movementCoroutine;
+    bool shouldBePressed;
+    bool isActivated;
 
 
     void Start()
@@ -23,8 +28,7 @@ public class PressurePlate : MonoBehaviour
     {
         if (other.GetComponent<GravitizableBase>().weight >= requiredWeight)
         {
-            plateToMove.position = pressedPosition;
-            Activated?.Invoke();
+            MovePlate(true);
         }
     }
 
@@ -32,8 +36,72 @@ public class PressurePlate : MonoBehaviour
     {
         if (other.GetComponent<GravitizableBase>().weight >= requiredWeight)
         {
-            plateToMove.position = originalPosition;
+            MovePlate(false);
+        }
+    }
+
+    void MovePlate(bool pressed)
+    {
+        if (shouldBePressed == pressed)
+        {
+            return;
+        }
+
+        shouldBePressed = pressed;
+        if (!pressed && isActivated)
+        {
+            isActivated = false;
             Deactivated?.Invoke();
+        }
+
+        if (movementCoroutine != null)
+        {
+            StopCoroutine(movementCoroutine);
+        }
+
+        Vector3 targetPosition = pressed ? pressedPosition : originalPosition;
+        if (plateToMove.position == targetPosition)
+        {
+            CompleteMovement(pressed);
+            return;
+        }
+
+        PlayPressurePlateSound();
+        movementCoroutine = StartCoroutine(MovePlateTo(targetPosition, pressed));
+    }
+
+    IEnumerator MovePlateTo(Vector3 targetPosition, bool pressed)
+    {
+        Vector3 startPosition = plateToMove.position;
+        const float duration = 1f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            plateToMove.position = Vector3.Lerp(startPosition, targetPosition, elapsed / duration);
+            yield return null;
+        }
+
+        plateToMove.position = targetPosition;
+        movementCoroutine = null;
+        CompleteMovement(pressed);
+    }
+
+    void CompleteMovement(bool pressed)
+    {
+        if (pressed && !isActivated)
+        {
+            isActivated = true;
+            Activated?.Invoke();
+        }
+    }
+
+    void PlayPressurePlateSound()
+    {
+        if (plateGrindingClip != null && SoundFXManager.instance != null)
+        {
+            SoundFXManager.instance.PlayAttached(plateGrindingClip, transform);
         }
     }
 }
