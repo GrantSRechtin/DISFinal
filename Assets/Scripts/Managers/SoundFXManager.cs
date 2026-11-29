@@ -1,5 +1,6 @@
 //AI Generated Code file with Copilot in VSCode.
 
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -29,7 +30,9 @@ public class SoundFXManager : MonoBehaviour
     [SerializeField] private string voiceoverVolumeParameter = "VoiceoverVolume";
 
     private readonly List<PooledVoice> voices = new List<PooledVoice>();
+    private readonly Queue<AudioClip> queuedVoiceovers = new Queue<AudioClip>();
     private AudioSource musicSource;
+    private bool isPlayingQueuedVoiceover;
 
     private sealed class PooledVoice
     {
@@ -141,17 +144,62 @@ public class SoundFXManager : MonoBehaviour
         voice.source.Play();
     }
 
+    public void QueueVoiceover2D(AudioClip clip)
+    {
+        if (clip == null)
+        {
+            Debug.LogError("An audio clip is required to play a voiceover.", this);
+            return;
+        }
+
+        queuedVoiceovers.Enqueue(clip);
+        if (isPlayingQueuedVoiceover)
+        {
+            return;
+        }
+
+        isPlayingQueuedVoiceover = true;
+        StartCoroutine(PlayQueuedVoiceovers());
+    }
+
+    private IEnumerator PlayQueuedVoiceovers()
+    {
+        while (queuedVoiceovers.Count > 0)
+        {
+            PooledVoice voice = PlayVoiceover2DImmediately(queuedVoiceovers.Dequeue(), 1f);
+            if (voice == null)
+            {
+                continue;
+            }
+
+            yield return null;
+            while (voice.source != null && voice.source.isPlaying)
+            {
+                yield return null;
+            }
+
+        }
+
+        isPlayingQueuedVoiceover = false;
+    }
+
     public void PlayVoiceover2D(AudioClip clip, float volume = 1f)
+    {
+        PlayVoiceover2DImmediately(clip, volume);
+    }
+
+    private PooledVoice PlayVoiceover2DImmediately(AudioClip clip, float volume)
     {
         PooledVoice voice = PrepareVoice(clip, volume, false, voiceoverMixerGroup);
         if (voice == null)
         {
-            return;
+            return null;
         }
 
         voice.followTarget = null;
         voice.source.transform.localPosition = Vector3.zero;
         voice.source.Play();
+        return voice;
     }
 
     private PooledVoice PrepareVoice(
