@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2711745971334402174}
   - component: {fileID: 7755613368353104081}
   m_Layer: 0
-  m_Name: RewindController
+  m_Name: RewindManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

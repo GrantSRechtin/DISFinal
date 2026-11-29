@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5737148628080787443}
   - component: {fileID: 4878014101612753049}
   m_Layer: 0
-  m_Name: BIgBlock
+  m_Name: BigBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

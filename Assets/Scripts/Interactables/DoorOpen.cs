@@ -6,6 +6,7 @@ public class DoorOpen : MonoBehaviour
     
     [SerializeField] bool isEntrance;
     [SerializeField] private PressurePlate activationObject;
+    [SerializeField] private VoiceoverTrigger activationVoiceoverTrigger;
     [SerializeField] private GameObject barrierAndTrigger;
     [SerializeField] private AudioClip stoneGrindingClip;
 
@@ -44,13 +45,23 @@ public class DoorOpen : MonoBehaviour
             MoveDoorTo(closedPosition, false);
         }
 
-        if (activationObject == null)
+        bool hasActivationObject = activationObject != null;
+        bool hasVoiceoverTrigger = activationVoiceoverTrigger != null;
+        if (hasActivationObject == hasVoiceoverTrigger)
         {
-            Debug.LogError("Activation object is not assigned.");
+            Debug.LogError("Assign exactly one door activation source.", this);
             return;
         }
-        activationObject.Activated += OpenDoor;
-        activationObject.Deactivated += CloseDoor;
+
+        if (hasActivationObject)
+        {
+            activationObject.Activated += OpenDoor;
+            activationObject.Deactivated += CloseDoor;
+        }
+        else
+        {
+            activationVoiceoverTrigger.Activated += OpenDoor;
+        }
     }
 
     void OnDestroy()
@@ -59,6 +70,11 @@ public class DoorOpen : MonoBehaviour
         {
             activationObject.Activated -= OpenDoor;
             activationObject.Deactivated -= CloseDoor;
+        }
+
+        if (activationVoiceoverTrigger != null)
+        {
+            activationVoiceoverTrigger.Activated -= OpenDoor;
         }
     }
 
