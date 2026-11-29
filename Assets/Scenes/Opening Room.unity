@@ -632,13 +632,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2396601732357980198, guid: c494e774eb2b546c89b6912d4897168f, type: 3}
+      propertyPath: activationVoiceoverTrigger
+      value: 
+      objectReference: {fileID: 2099266132}
     - target: {fileID: 8627850572674972871, guid: c494e774eb2b546c89b6912d4897168f, type: 3}
       propertyPath: m_Name
       value: LevelDoor
       objectReference: {fileID: 0}
     - target: {fileID: 9004833993530631805, guid: c494e774eb2b546c89b6912d4897168f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.37
+      value: 2.31
       objectReference: {fileID: 0}
     - target: {fileID: 9004833993530631805, guid: c494e774eb2b546c89b6912d4897168f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1532,6 +1536,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4873561453128595847, guid: 99e89fbbb7c514be582117abc9044381, type: 3}
   m_PrefabInstance: {fileID: 1705301994}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2099266132 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5672709698933355499, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
+  m_PrefabInstance: {fileID: 2090498111560343406}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18e4f4d1c63ef43c692c02d757eac3cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoiceoverTrigger
 --- !u!1001 &2090498111560343406
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1548,6 +1563,14 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5672709698933355499, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
+      propertyPath: doorOpener
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5672709698933355499, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
+      propertyPath: voiceoverClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2edcff5b4499d43c49619541f9b8fea0, type: 3}
     - target: {fileID: 8545723683774133627, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.41
