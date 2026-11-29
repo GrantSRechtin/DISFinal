@@ -11,12 +11,12 @@ public class PlayerActions : MonoBehaviour
     [SerializeField] PlayerInputHandler input;
     [SerializeField] Transform head;
 
-    PlayerHold playerHold;
+    PlayerInteract PlayerInteract;
 
     void Awake()
     {
         if (input == null) input = GetComponent<PlayerInputHandler>();
-        playerHold = GetComponent<PlayerHold>();
+        PlayerInteract = GetComponent<PlayerInteract>();
     }
 
     void OnEnable()
@@ -42,7 +42,7 @@ public class PlayerActions : MonoBehaviour
     {
         GravityController.Instance.PlayerClearCurrentLink();
 
-        IGravitizable gravitizableA = Utils.RaycastForGravitizable(head, isHolding: playerHold.IsHolding);
+        IGravitizable gravitizableA = Utils.RaycastForGravitizable(head, isHolding: PlayerInteract.IsHolding);
         if (gravitizableA == null) { return; }
 
         GravityController.Instance.PlayerStartCurrentMode(gravitizableA, RaycastPoint());
@@ -56,7 +56,7 @@ public class PlayerActions : MonoBehaviour
 
         if (currentLink.gravitizables.Count == 0) return;
 
-        IGravitizable gravitizableB = Utils.RaycastForGravitizable(head, isHolding: playerHold.IsHolding);
+        IGravitizable gravitizableB = Utils.RaycastForGravitizable(head, isHolding: PlayerInteract.IsHolding);
         if (gravitizableB == null || ReferenceEquals(gravitizableB, currentLink.gravitizables[0]))
         {
             GravityController.Instance.PlayerClearCurrentLink();

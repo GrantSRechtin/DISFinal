@@ -87,6 +87,14 @@ public class PlayerCamera : RewindableBase
         rotationSpeed = value;
     }
 
+    public void SetRotation(Quaternion rotation)
+    {
+        transform.rotation = rotation;
+        Vector3 eulerAngles = rotation.eulerAngles;
+        pitch = Mathf.DeltaAngle(0f, eulerAngles.x);
+        yaw = Mathf.DeltaAngle(0f, eulerAngles.y);
+    }
+
     private static void SetCursorLocked(bool locked)
     {
         Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
