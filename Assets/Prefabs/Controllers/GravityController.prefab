@@ -46,11 +46,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GravityController
   IsTimeStopped: 0
   linePrefab: {fileID: 2236184013358447826, guid: d33d73347ee834d4385ddc2c8621d146, type: 3}
-  slot1Capabilities: 0101
-  slot2Capabilities: 0101
-  slot3Capabilities: 0101
+  startingSlot1Capabilities: 0101
+  startingSlot2Capabilities: 0101
+  startingSlot3Capabilities: 0101
   maxLinkDistance: 20
   currentLinkNum: 0
+  multiselect: 0
+  gravitationalForce: 50
   gravLinks:
   - mode: 0
     style:

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 320248529624573284}
   - component: {fileID: 5364759205723191080}
   m_Layer: 0
-  m_Name: GravitizableCube
+  m_Name: SinglePointDynamicGravitizable
   m_TagString: Gravitizable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
