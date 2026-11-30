@@ -1456,7 +1456,7 @@ Transform:
   m_GameObject: {fileID: 418242220}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.11, y: 0, z: -17.5}
+  m_LocalPosition: {x: 0.11, y: 0, z: -11.25}
   m_LocalScale: {x: 7.5, y: 15, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4207,7 +4207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 375002908853035384, guid: 1c4d4a83b2fd3774a9d3f4e74ad9f213, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10
+      value: -9.17
       objectReference: {fileID: 0}
     - target: {fileID: 375002908853035384, guid: 1c4d4a83b2fd3774a9d3f4e74ad9f213, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7219,6 +7219,10 @@ PrefabInstance:
     - target: {fileID: 3824676459722473629, guid: 78e2e27259269834b9dde97885670f66, type: 3}
       propertyPath: m_Name
       value: GravityController
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: gravitationalForce
+      value: 40
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
