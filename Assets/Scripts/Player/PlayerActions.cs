@@ -12,11 +12,17 @@ public class PlayerActions : MonoBehaviour
     [SerializeField] Transform head;
 
     PlayerInteract PlayerInteract;
+    GravityController gc;
 
     void Awake()
     {
         if (input == null) input = GetComponent<PlayerInputHandler>();
         PlayerInteract = GetComponent<PlayerInteract>();
+    }
+
+    void Start()
+    {
+        gc = GravityController.Instance;
     }
 
     void OnEnable()
@@ -40,46 +46,59 @@ public class PlayerActions : MonoBehaviour
     // Press: start a new pair
     void OnSelectPressed()
     {
-        GravityController.Instance.PlayerClearCurrentLink();
+        // Disable multiselect if enabled
+        gc.ChangeCurrentLink(gc.currentLinkNum);
 
+        // Clear current link
+        gc.PlayerClearCurrentLink();
+
+        // First selection
         IGravitizable gravitizableA = Utils.RaycastForGravitizable(head, isHolding: PlayerInteract.IsHolding);
         if (gravitizableA == null) { return; }
 
-        GravityController.Instance.PlayerStartCurrentMode(gravitizableA, RaycastPoint());
+        gc.PlayerStartCurrentMode(gravitizableA, RaycastPoint());
     }
 
     // Release: finish the pair, or cancel it
     void OnSelectReleased()
     {
-        GravityController gravityController = GravityController.Instance;
-        GravLink currentLink = gravityController.gravLinks[gravityController.currentLinkNum];
+        // Disable multiselect if enabled
+        gc.ChangeCurrentLink(gc.currentLinkNum);
+        
+        // Get current link
+        GravLink currentLink = gc.gravLinks[gc.currentLinkNum];
 
+        // Do nothing if first object wasn't selected
         if (currentLink.gravitizables.Count == 0) return;
 
+        // Second selection
         IGravitizable gravitizableB = Utils.RaycastForGravitizable(head, isHolding: PlayerInteract.IsHolding);
         if (gravitizableB == null || ReferenceEquals(gravitizableB, currentLink.gravitizables[0]))
         {
-            GravityController.Instance.PlayerClearCurrentLink();
+            gc.PlayerClearCurrentLink();
             return;
         }
 
-        GravityController.Instance.PlayerEndCurrentMode(gravitizableB, RaycastPoint());
+        gc.PlayerEndCurrentMode(gravitizableB, RaycastPoint());
     }
 
     // Scroll up = Push, scroll down = Pull. Ignored by the object if it isn't linked.
     void OnGravityControl(float direction)
     {
-        GravityController.Instance.PlayerSetCurrentLinkMode(direction > 0f ? GravityMode.Push : GravityMode.Pull);
+        if (gc.multiselect) gc.PlayerSetAllLinkModes(direction > 0f ? GravityMode.Push : GravityMode.Pull);
+        else gc.PlayerSetCurrentLinkMode(direction > 0f ? GravityMode.Push : GravityMode.Pull);
     }
 
     void OnGravityRelease()
     {
-        GravityController.Instance.PlayerSetCurrentLinkMode(GravityMode.None);
+        if (gc.multiselect) gc.PlayerSetAllLinkModes(GravityMode.None);
+        else gc.PlayerSetCurrentLinkMode(GravityMode.None);
     }
 
     void OnChangeCurrentLink(int newLinkNum)
     {
-        GravityController.Instance.ChangeCurrentLink(newLinkNum);
+        if (newLinkNum > 2) gc.EnableMultiselect();
+        else gc.ChangeCurrentLink(newLinkNum);
     }
 
     Vector3 RaycastPoint()
