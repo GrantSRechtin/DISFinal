@@ -8592,6 +8592,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3794611533294138543, guid: e756c249dfb2c4342ba601aa38aa4814, type: 3}
+      propertyPath: canisterChangeClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2f18bc878cc7d4b239b037b6cc5a383f, type: 3}
     - target: {fileID: 4273092454315972785, guid: e756c249dfb2c4342ba601aa38aa4814, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

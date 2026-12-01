@@ -13,7 +13,6 @@ public class GunAnimations : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] GameObject[] cartridges;
-    [SerializeField] AudioClip canisterChangeClip;
 
     GravityController gc;
     Transform[] cartridgeBodies;
@@ -78,11 +77,6 @@ public class GunAnimations : MonoBehaviour
 
     void OnGravLinksChanged()
     {
-        if (canisterChangeClip != null && SoundFXManager.instance != null)
-        {
-            SoundFXManager.instance.Play2D(canisterChangeClip, 0.1f);
-        }
-
         StartCoroutine(ChangeAfterUpdate());
     }
 
