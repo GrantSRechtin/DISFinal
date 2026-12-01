@@ -10,12 +10,14 @@ public class MouseHover : MonoBehaviour
     private GameObject hand;
     private GameObject handBack;
 
-    private PlayerHold playerHold;
+    private PlayerInteract PlayerInteract;
 
     readonly float linkHoverDistance = 20f;
     readonly float holdHoverDistance = 4f;
+    readonly float interactHoverDistance = 2f;
     bool linkHighlighting = false;
     bool holdHighlighting = false;
+    bool interactHighlighting = false;
 
     private void Awake()
     {
@@ -28,7 +30,7 @@ public class MouseHover : MonoBehaviour
         hand = Utils.FindChild(crosshair.transform, "Grab");
         handBack = Utils.FindChild(crosshair.transform, "GrabBack");
 
-        playerHold = GetComponentInParent<PlayerHold>();
+        PlayerInteract = GetComponentInParent<PlayerInteract>();
     }
 
     private void Start()
@@ -39,6 +41,17 @@ public class MouseHover : MonoBehaviour
 
     private void Update()
     {
+        if (!interactHighlighting)
+        {
+            IInteractible interactible = Utils.RaycastForInteractible(transform, isHolding: PlayerInteract.IsHolding, maxDistance: interactHoverDistance);
+            if (interactible != null)
+            {
+                interactible.SetFrame(Color.white, true);
+                interactHighlighting = true;
+                StartCoroutine(InteractibleUnhighlight(interactible));
+            }
+        }
+
         if (!holdHighlighting && hand != null && handBack != null)
         {
             // Hold Highlight
@@ -58,7 +71,7 @@ public class MouseHover : MonoBehaviour
             GravityController gc = GravityController.Instance;
             float hoverDistance = (gc.gravLinks[gc.currentLinkNum].gravitizables.Count == 1) ? Mathf.Infinity : linkHoverDistance;
 
-            IGravitizable gravitizable = Utils.RaycastForGravitizable(transform, isHolding: playerHold.IsHolding, maxDistance: hoverDistance);
+            IGravitizable gravitizable = Utils.RaycastForGravitizable(transform, isHolding: PlayerInteract.IsHolding, maxDistance: hoverDistance);
             if (gravitizable != null && !gravitizable.IsSelected && gc.gravLinks[gc.currentLinkNum].Length() < gc.maxLinkDistance)
             {
                 gravitizable.SetFrame(Color.white, true);
@@ -68,10 +81,24 @@ public class MouseHover : MonoBehaviour
         }
     }
 
+    IEnumerator InteractibleUnhighlight(IInteractible interactible)
+    {
+        while (ReferenceEquals(interactible, Utils.RaycastForInteractible(
+            transform,
+            isHolding: PlayerInteract.IsHolding,
+            maxDistance: holdHoverDistance)))
+        {
+            yield return new WaitForEndOfFrame();
+        }
+
+        interactible.SetFrame(Color.white, false);
+        interactHighlighting = false;
+    }
+
     IEnumerator GravitizableUnhighlight(IGravitizable gravitizable, float hoverDistance)
     {
         while (
-            ReferenceEquals(gravitizable, Utils.RaycastForGravitizable(transform, isHolding: playerHold.IsHolding, maxDistance: hoverDistance)) 
+            ReferenceEquals(gravitizable, Utils.RaycastForGravitizable(transform, isHolding: PlayerInteract.IsHolding, maxDistance: hoverDistance)) 
             && !gravitizable.IsSelected)
         {
             yield return new WaitForEndOfFrame();
@@ -85,7 +112,7 @@ public class MouseHover : MonoBehaviour
 
     IEnumerator HoldableUnhighlight(IHoldable holdable)
     {
-        while (playerHold.IsHolding || ReferenceEquals(holdable, Utils.RaycastForHoldable(transform, isHolding: playerHold.IsHolding, maxDistance: holdHoverDistance)))
+        while (PlayerInteract.IsHolding || ReferenceEquals(holdable, Utils.RaycastForHoldable(transform, isHolding: PlayerInteract.IsHolding, maxDistance: holdHoverDistance)))
         {
             yield return new WaitForEndOfFrame();
         }

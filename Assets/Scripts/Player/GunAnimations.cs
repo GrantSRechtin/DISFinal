@@ -15,7 +15,6 @@ public class GunAnimations : MonoBehaviour
     [SerializeField] GameObject[] cartridges;
     [SerializeField] AudioClip canisterChangeClip;
 
-    PlayerInputHandler input;
     GravityController gc;
     Transform[] cartridgeBodies;
     Vector3[] bodyBoundsMin;
@@ -23,30 +22,21 @@ public class GunAnimations : MonoBehaviour
     Vector3[] bodyInitialPositions;
     int[] bodyLengthAxes;
 
-    void Awake()
-    {
-        input = GetComponentInParent<PlayerInputHandler>();
-    }
-
     void Start()
     {
         CacheCartridgeBodies();
-        UpdateCurrentLink(0, false);
+        HighlightSingleLink(0, false);
         StartCoroutine(ChangeAfterUpdate());
     }
 
     void OnEnable()
     {
-        input.ChangeCurrentLinkPerformed   += OnChangeCurrentLink;
-
         gc = GravityController.Instance;
         gc.GravLinksChanged += OnGravLinksChanged;
     }
 
     void OnDisable()
     {
-        input.ChangeCurrentLinkPerformed -= OnChangeCurrentLink;
-
         if (gc != null)
         {
             gc.GravLinksChanged -= OnGravLinksChanged;
@@ -54,12 +44,21 @@ public class GunAnimations : MonoBehaviour
         }
     }
 
-    void OnChangeCurrentLink(int newLinkNum)
+    void HighlightAllLinks(bool playSound)
     {
-        UpdateCurrentLink(newLinkNum, true);
+        for (int i = 0; i < 3; i++)
+        {
+            GameObject cartridge = cartridges[i];
+            SetFrame(cartridge, Color.white, gc.gravLinks[i].linkControllable);
+        }
+
+        if (playSound && canisterChangeClip != null && SoundFXManager.instance != null)
+        {
+            SoundFXManager.instance.Play2D(canisterChangeClip, 0.1f);
+        }
     }
 
-    void UpdateCurrentLink(int newLinkNum, bool playSound)
+    void HighlightSingleLink(int newLinkNum, bool playSound)
     {
         for (int i = 0; i < 3; i++)
         {
@@ -95,6 +94,10 @@ public class GunAnimations : MonoBehaviour
     IEnumerator ChangeAfterUpdate()
     {
         yield return new WaitForEndOfFrame();
+
+        if (gc.multiselect) HighlightAllLinks(true);
+        else HighlightSingleLink(gc.currentLinkNum, true);
+
         for(int i = 0; i < 3; i++)
         {
             bool active = gc.gravLinks[i].Active();

@@ -78,6 +78,7 @@ public class GravityController : RewindableBase
     // ---------- Stored stuff ---------
     public float maxLinkDistance = 20f;
     public int currentLinkNum = 0;
+    public bool multiselect = false;
     public float gravitationalForce = 50f;
     public GravLink[] gravLinks = new GravLink[3];
 
@@ -203,6 +204,14 @@ public class GravityController : RewindableBase
 
     // ---- Link Mode Setting ----
 
+    public void PlayerSetAllLinkModes(GravityMode newMode)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            if (gravLinks[i].modeControllable) SetLinkMode(i, newMode);
+        }
+    }
+
     public void PlayerSetCurrentLinkMode(GravityMode newMode)
     {
         if (gravLinks[currentLinkNum].modeControllable) SetCurrentLinkMode(newMode);
@@ -245,10 +254,17 @@ public class GravityController : RewindableBase
 
     public GravLink ChangeCurrentLink(int newLinkNum)
     {
+        multiselect = false;
         currentLinkNum = newLinkNum;
 
         GravLinksChanged?.Invoke();
         return gravLinks[currentLinkNum];
+    }
+
+    public void EnableMultiselect()
+    {
+        multiselect = true;
+        GravLinksChanged?.Invoke();
     }
 
     public void CheckLinkLength(int linkNum)

@@ -26,7 +26,9 @@ public class PressurePlate : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent<GravitizableBase>().weight >= requiredWeight)
+        // Added check since other objects that weren't gravitizable (player) would cause error
+        GravitizableBase gravitizableBase = other.GetComponentInParent<GravitizableBase>();
+        if (gravitizableBase != null && gravitizableBase.weight >= requiredWeight)
         {
             MovePlate(true);
         }
@@ -34,7 +36,8 @@ public class PressurePlate : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-        if (other.GetComponent<GravitizableBase>().weight >= requiredWeight)
+        GravitizableBase gravitizableBase = other.GetComponentInParent<GravitizableBase>();
+        if (gravitizableBase != null && gravitizableBase.weight >= requiredWeight)
         {
             MovePlate(false);
         }

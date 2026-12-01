@@ -14,8 +14,13 @@ public class LinkTrigger : MonoBehaviour
 
     void Awake()
     {
-        grav1 = object1.GetComponent<IGravitizable>();
-        grav2 = object2.GetComponent<IGravitizable>();
+        grav1 = object1 != null ? object1.GetComponent<IGravitizable>() : null;
+        grav2 = object2 != null ? object2.GetComponent<IGravitizable>() : null;
+
+        if (grav1 == null || grav2 == null) 
+        {
+            enabled = false;
+        }
     }
 
     void OnTriggerEnter(Collider other)

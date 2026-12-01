@@ -7,7 +7,7 @@ using UnityEngine;
 /// Turns player intent into commands on IGravitizable objects.
 /// Holds only "which objects am I holding"; the objects own everything else.
 /// </summary>
-public class PlayerHold : MonoBehaviour
+public class PlayerInteract : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] PlayerInputHandler input;
@@ -47,15 +47,30 @@ public class PlayerHold : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!heldObject) return;
+        if (!heldObject || heldObject.GetComponentInParent<IInteractible>() != null) return;
         MoveObject();
     }
 
     void OnInteractPressed()
     {
+        heldObject = RaycastForInteractibleGameObject();
+
+        if (heldObject != null)
+        {
+            heldObject.GetComponentInParent<IInteractible>().StartInteract();
+            return;
+        }
+
         heldObject = RaycastForHoldableGameObject();
 
         if (!heldObject) return;
+
+        if (heldObject.GetComponentInParent<IInteractible>() != null)
+        {
+            IInteractible interactible = heldObject.GetComponentInParent<IInteractible>();
+            interactible.StartInteract();
+            return;
+        }
 
         prevRotation = heldObject.transform.rotation;
 
@@ -76,6 +91,14 @@ public class PlayerHold : MonoBehaviour
     void OnInteractReleased()
     {
         if (!heldObject) return;
+
+        IInteractible interactible = heldObject.GetComponentInParent<IInteractible>();
+        if (interactible != null)
+        {
+            interactible.EndInteract();
+            heldObject = null;
+            return;
+        }
 
         heldRigidbody.useGravity = true;
         heldRigidbody.mass = heldMass;
@@ -112,7 +135,14 @@ public class PlayerHold : MonoBehaviour
     GameObject RaycastForHoldableGameObject()
     {
         if (!Physics.Raycast(head.position, head.forward, out RaycastHit hit, pickupRange)) return null;
-        if (!hit.collider.TryGetComponent<IHoldable>(out IHoldable holdable)) return null;
+        if (hit.collider.GetComponentInParent<IHoldable>() == null) return null;
+        return hit.collider.gameObject;
+    }
+
+    GameObject RaycastForInteractibleGameObject()
+    {
+        if (!Physics.Raycast(head.position, head.forward, out RaycastHit hit, 2f)) return null;
+        if (hit.collider.GetComponentInParent<IInteractible>() == null) return null;
         return hit.collider.gameObject;
     }
 }

@@ -23,6 +23,10 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
         if (frame != null) frameRenderers = frame.GetComponentsInChildren<Renderer>(true);
 
         foreach (Renderer r in frameRenderers) r.enabled = false;
+
+        Anchors[0] = transform.position;
+        Anchors[1] = transform.position;
+        Anchors[2] = transform.position;
     }
 
     protected override void OnEnable()
@@ -117,7 +121,7 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
         LinkNums.Remove(linkNum);
         Partners.Remove(linkNum);
         Modes.Remove(linkNum);
-        Anchors.Remove(linkNum);
+        Anchors[linkNum] = transform.position;
 
         oldPartner.Disconnect(linkNum);
     }

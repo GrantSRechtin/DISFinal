@@ -5,24 +5,34 @@ public class PauseMenuController : MonoBehaviour
 {
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject crosshair;
-    private InputAction crouchAction;
+
+    PlayerInputHandler input;
     private bool isPaused = false;
 
     private void Awake()
     {
-        crouchAction = InputSystem.actions.FindAction("Crouch", true);
+        input = FindFirstObjectByType<PlayerInputHandler>();
+
+        if (crosshair == null)
+        {
+            Crosshair crosshairComponent = FindFirstObjectByType<Crosshair>();
+            if (crosshairComponent != null) crosshair = FindFirstObjectByType<Crosshair>().gameObject;
+        }
     }
 
     private void OnEnable()
     {
-        if (crouchAction != null)
-            crouchAction.performed += OnCrouch;
+        if (input == null)
+            input = FindFirstObjectByType<PlayerInputHandler>();
+
+        if (input != null)
+            input.PausePerformed += OnPause;
     }
 
     private void OnDisable()
     {
-        if (crouchAction != null)
-            crouchAction.performed -= OnCrouch;
+        if (input != null)
+            input.PausePerformed -= OnPause;
     }
 
     private void Start()
@@ -31,7 +41,7 @@ public class PauseMenuController : MonoBehaviour
         SetPaused(false);
     }
 
-    private void OnCrouch(InputAction.CallbackContext context)
+    private void OnPause()
     {
         if (isPaused)
             ResumeGame();
