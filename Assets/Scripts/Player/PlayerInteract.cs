@@ -72,9 +72,15 @@ public class PlayerInteract : MonoBehaviour
             return;
         }
 
-        prevRotation = heldObject.transform.rotation;
-
         heldRigidbody = heldObject.GetComponent<Rigidbody>();
+        if (heldRigidbody == null)
+        {
+            heldObject = null;
+            return;
+        }
+
+        heldObject = heldRigidbody.gameObject;
+        prevRotation = heldObject.transform.rotation;
         heldRigidbody.useGravity = false;
 
         prevLinearDamping = heldRigidbody.linearDamping;
@@ -97,6 +103,15 @@ public class PlayerInteract : MonoBehaviour
         {
             interactible.EndInteract();
             heldObject = null;
+            return;
+        }
+
+        if (heldRigidbody == null)
+        {
+            if (heldScript != null) heldScript.IsHeld = false;
+            heldObject.transform.parent = null;
+            heldObject = null;
+            heldScript = null;
             return;
         }
 
@@ -136,7 +151,11 @@ public class PlayerInteract : MonoBehaviour
     {
         if (!Physics.Raycast(head.position, head.forward, out RaycastHit hit, pickupRange)) return null;
         if (hit.collider.GetComponentInParent<IHoldable>() == null) return null;
-        return hit.collider.gameObject;
+
+        Rigidbody rigidbody = hit.rigidbody;
+        if (rigidbody == null) return null;
+
+        return rigidbody.gameObject;
     }
 
     GameObject RaycastForInteractibleGameObject()
