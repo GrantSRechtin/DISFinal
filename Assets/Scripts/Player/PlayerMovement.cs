@@ -25,6 +25,9 @@ public class PlayerMovement : RewindableBase
     private bool jumpRequested;
     readonly List<Timestep> timesteps = new();
 
+    public bool IsGrounded => OnGround();
+    public bool HasMovementInput => input.Move.sqrMagnitude > 0f;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
