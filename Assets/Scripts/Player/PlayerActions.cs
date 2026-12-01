@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -14,6 +15,10 @@ public class PlayerActions : MonoBehaviour
 
     PlayerInteract PlayerInteract;
     GravityController gc;
+
+    bool wasLastScrollUp = false;
+    bool canInstaSwap = true;
+    int scrollCountSinceSwap = 0;
 
     void Awake()
     {
@@ -86,8 +91,37 @@ public class PlayerActions : MonoBehaviour
     // Scroll up = Push, scroll down = Pull. Ignored by the object if it isn't linked.
     void OnGravityControl(float direction)
     {
-        if (gc.multiselect) gc.PlayerSetAllLinkModes(direction > 0f ? GravityMode.Push : GravityMode.Pull);
-        else gc.PlayerSetCurrentLinkMode(direction > 0f ? GravityMode.Push : GravityMode.Pull);
+        bool isCurrentScrollUp = direction > 0f;
+
+        // If waited on no pull direction, count ignored
+        if (canInstaSwap)
+        {
+            GravityControlSwitch(direction);
+            scrollCountSinceSwap = 0;
+            wasLastScrollUp = isCurrentScrollUp;
+
+            canInstaSwap = false;
+        }
+
+        // On reverse scroll, stop first, then swap
+        if (isCurrentScrollUp == wasLastScrollUp)
+        {
+            if (scrollCountSinceSwap > 2)
+            {
+                GravityControlSwitch(direction);
+            }
+
+            scrollCountSinceSwap++;
+        }
+        else
+        {
+            OnGravityRelease();
+
+            wasLastScrollUp = isCurrentScrollUp;
+            scrollCountSinceSwap = 0;
+
+            StartCoroutine(InstaSwapDelay());
+        }
     }
 
     void OnGravityRelease()
@@ -106,6 +140,19 @@ public class PlayerActions : MonoBehaviour
             SoundFXManager.instance.Play2D(canisterChangeClip, 0.1f);
         }
     }
+
+    void GravityControlSwitch(float direction)
+    {
+        if (gc.multiselect) gc.PlayerSetAllLinkModes(direction > 0f ? GravityMode.Push : GravityMode.Pull);
+        else gc.PlayerSetCurrentLinkMode(direction > 0f ? GravityMode.Push : GravityMode.Pull);
+    }
+
+    IEnumerator InstaSwapDelay()
+    {
+        yield return new WaitForSeconds(0.1f);
+        canInstaSwap = true;
+    }
+
 
     Vector3 RaycastPoint()
     {

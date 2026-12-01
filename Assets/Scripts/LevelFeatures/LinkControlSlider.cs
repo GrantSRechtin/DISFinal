@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // De AI / Simplify a bit
@@ -41,6 +42,11 @@ public class LinkControlSlider : RewindableBase, IInteractible
     PlayerInputHandler input;
     bool interacting;
 
+    GravityController gc;
+    bool wasLastScrollUp = false;
+    bool canInstaSwap = true;
+    int scrollCountSinceSwap = 0;
+
     readonly System.Collections.Generic.List<Vector3> sliderTimesteps = new();
 
     void Awake()
@@ -49,6 +55,8 @@ public class LinkControlSlider : RewindableBase, IInteractible
         if (frame != null) frameRenderers = frame.GetComponentsInChildren<Renderer>(true);
 
         foreach (Renderer r in frameRenderers) r.enabled = false;
+
+        gc = GravityController.Instance;
 
         input = PlayerInputHandler.Instance;
         playerCamera = FindFirstObjectByType<PlayerCamera>();
@@ -72,7 +80,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
             input.GravityReleasePerformed += OnGravityRelease;
         }
 
-        GravityController.Instance.GravLinksChanged += OnGravLinksChanged;
+        gc.GravLinksChanged += OnGravLinksChanged;
     }
 
     protected override void OnDisable()
@@ -84,7 +92,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
         }
         base.OnDisable();
 
-        GravityController.Instance.GravLinksChanged -= OnGravLinksChanged;
+        gc.GravLinksChanged -= OnGravLinksChanged;
     }
 
     void Update()
@@ -207,13 +215,54 @@ public class LinkControlSlider : RewindableBase, IInteractible
 
     void OnGravityControl(float direction)
     {
-        GravityMode mode = direction > 0f ? GravityMode.Push : GravityMode.Pull;
-        GravityController.Instance.SetLinkMode(linkNum, mode);
+        bool isCurrentScrollUp = direction > 0f;
+
+        // If waited on no pull direction, count ignored
+        if (canInstaSwap)
+        {
+            GravityControlSwitch(direction);
+            scrollCountSinceSwap = 0;
+            wasLastScrollUp = isCurrentScrollUp;
+
+            canInstaSwap = false;
+        }
+
+        // On reverse scroll, stop first, then swap
+        if (isCurrentScrollUp == wasLastScrollUp)
+        {
+            if (scrollCountSinceSwap > 2)
+            {
+                GravityControlSwitch(direction);
+            }
+
+            scrollCountSinceSwap++;
+        }
+        else
+        {
+            OnGravityRelease();
+
+            wasLastScrollUp = isCurrentScrollUp;
+            scrollCountSinceSwap = 0;
+
+            StartCoroutine(InstaSwapDelay());
+        }
     }
 
     void OnGravityRelease()
     {
-        GravityController.Instance.SetLinkMode(linkNum, GravityMode.None);
+        gc.SetLinkMode(linkNum, GravityMode.None);
+    }
+
+    void GravityControlSwitch(float direction)
+    {
+        if (gc.multiselect) gc.SetLinkMode(linkNum, direction > 0f ? GravityMode.Push : GravityMode.Pull);
+        else gc.SetLinkMode(linkNum, direction > 0f ? GravityMode.Push : GravityMode.Pull);
+    }
+
+    IEnumerator InstaSwapDelay()
+    {
+        yield return new WaitForSeconds(0.1f);
+        canInstaSwap = true;
     }
 
     void SetSliderMode(GravityMode mode)
@@ -235,9 +284,8 @@ public class LinkControlSlider : RewindableBase, IInteractible
 
     void OnGravLinksChanged()
     {
-        GravityController gravityController = GravityController.Instance;
-        if (gravityController != null && linkNum >= 0 && linkNum < gravityController.gravLinks.Length)
-            SetSliderMode(gravityController.gravLinks[linkNum].mode);
+        if (gc != null && linkNum >= 0 && linkNum < gc.gravLinks.Length)
+            SetSliderMode(gc.gravLinks[linkNum].mode);
     }
 
     public override void OnStoreTimestep()
