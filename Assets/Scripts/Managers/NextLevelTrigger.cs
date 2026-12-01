@@ -36,9 +36,9 @@ public class NextLevelTrigger : MonoBehaviour
     private void OnValidate()
     {
         Collider trigger = GetComponent<Collider>();
-        if (trigger != null && !trigger.isTrigger)
-        {
-            Debug.LogWarning("NextLevelTrigger requires its Collider to have Is Trigger enabled.", this);
-        }
+        // if (trigger != null && !trigger.isTrigger)
+        // {
+        //     Debug.LogWarning("NextLevelTrigger requires its Collider to have Is Trigger enabled.", this);
+        // }
     }
 }

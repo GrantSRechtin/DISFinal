@@ -10,6 +10,7 @@ public class PlayerActions : MonoBehaviour
     [Header("References")]
     [SerializeField] PlayerInputHandler input;
     [SerializeField] Transform head;
+    [SerializeField] AudioClip canisterChangeClip;
 
     PlayerInteract PlayerInteract;
     GravityController gc;
@@ -99,6 +100,11 @@ public class PlayerActions : MonoBehaviour
     {
         if (newLinkNum > 2) gc.EnableMultiselect();
         else gc.ChangeCurrentLink(newLinkNum);
+
+        if (canisterChangeClip != null && SoundFXManager.instance != null)
+        {
+            SoundFXManager.instance.Play2D(canisterChangeClip, 0.1f);
+        }
     }
 
     Vector3 RaycastPoint()

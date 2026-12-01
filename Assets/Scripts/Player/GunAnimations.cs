@@ -13,7 +13,6 @@ public class GunAnimations : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] GameObject[] cartridges;
-    [SerializeField] AudioClip canisterChangeClip;
 
     GravityController gc;
     Transform[] cartridgeBodies;
@@ -51,11 +50,6 @@ public class GunAnimations : MonoBehaviour
             GameObject cartridge = cartridges[i];
             SetFrame(cartridge, Color.white, gc.gravLinks[i].linkControllable);
         }
-
-        if (playSound && canisterChangeClip != null && SoundFXManager.instance != null)
-        {
-            SoundFXManager.instance.Play2D(canisterChangeClip, 0.1f);
-        }
     }
 
     void HighlightSingleLink(int newLinkNum, bool playSound)
@@ -67,11 +61,6 @@ public class GunAnimations : MonoBehaviour
         }
 
         SetFrame(cartridges[newLinkNum], Color.white, gc.gravLinks[newLinkNum].linkControllable);
-
-        if (playSound && canisterChangeClip != null && SoundFXManager.instance != null)
-        {
-            SoundFXManager.instance.Play2D(canisterChangeClip, 0.1f);
-        }
     }
 
     void SetFrame(GameObject cartridge, Color color, bool visible)
