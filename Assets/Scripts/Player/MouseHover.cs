@@ -15,7 +15,7 @@ public class MouseHover : MonoBehaviour
     readonly float linkHoverDistance = 20f;
     readonly float holdHoverDistance = 4f;
     readonly float interactHoverDistance = 2f;
-    bool linkHighlighting = false;
+    IGravitizable hoveredGravitizable;
     bool holdHighlighting = false;
     bool interactHighlighting = false;
 
@@ -46,7 +46,7 @@ public class MouseHover : MonoBehaviour
             IInteractible interactible = Utils.RaycastForInteractible(transform, isHolding: PlayerInteract.IsHolding, maxDistance: interactHoverDistance);
             if (interactible != null)
             {
-                interactible.SetFrame(Color.white, true);
+                interactible.SetFrame(Color.white, true); // start highlight
                 interactHighlighting = true;
                 StartCoroutine(InteractibleUnhighlight(interactible));
             }
@@ -65,20 +65,34 @@ public class MouseHover : MonoBehaviour
                 StartCoroutine(HoldableUnhighlight(holdable));
             }
         }
-        if(!linkHighlighting)
-        {
-            // Link Highlight
-            GravityController gc = GravityController.Instance;
-            float hoverDistance = (gc.gravLinks[gc.currentLinkNum].gravitizables.Count == 1) ? Mathf.Infinity : linkHoverDistance;
+        // Link Highlight
+        GravityController gc = GravityController.Instance;
+        float hoverDistance = (gc.gravLinks[gc.currentLinkNum].gravitizables.Count == 1) ? Mathf.Infinity : linkHoverDistance;
 
-            IGravitizable gravitizable = Utils.RaycastForGravitizable(transform, isHolding: PlayerInteract.IsHolding, maxDistance: hoverDistance);
-            if (gravitizable != null && !gravitizable.IsSelected && gc.gravLinks[gc.currentLinkNum].Length() < gc.maxLinkDistance)
-            {
-                gravitizable.SetFrame(Color.white, true);
-                linkHighlighting = true;
-                StartCoroutine(GravitizableUnhighlight(gravitizable, hoverDistance));
-            }
+        IGravitizable gravitizable = Utils.RaycastForGravitizable(transform, isHolding: PlayerInteract.IsHolding, maxDistance: hoverDistance);
+        IGravitizable heldGravitizable = PlayerInteract.HeldGravitizable;
+        if (heldGravitizable != null && !heldGravitizable.IsSelected)
+        {
+            gravitizable = heldGravitizable;
         }
+        else if (gravitizable != null && (gravitizable.IsSelected || !(gc.gravLinks[gc.currentLinkNum].Length() < gc.maxLinkDistance)))
+        {
+            gravitizable = null;
+        }
+
+        if (!ReferenceEquals(hoveredGravitizable, gravitizable))
+        {
+            if (hoveredGravitizable != null && !hoveredGravitizable.IsSelected)
+            {
+                // unselect
+                hoveredGravitizable.SetFrame(Color.white, false);
+            }
+
+            hoveredGravitizable = gravitizable;
+        }
+
+        if (hoveredGravitizable != null)
+            hoveredGravitizable.SetFrame(Color.white, true);
     }
 
     IEnumerator InteractibleUnhighlight(IInteractible interactible)
@@ -86,28 +100,13 @@ public class MouseHover : MonoBehaviour
         while (ReferenceEquals(interactible, Utils.RaycastForInteractible(
             transform,
             isHolding: PlayerInteract.IsHolding,
-            maxDistance: holdHoverDistance)))
+            maxDistance: interactHoverDistance)))
         {
             yield return new WaitForEndOfFrame();
         }
 
         interactible.SetFrame(Color.white, false);
         interactHighlighting = false;
-    }
-
-    IEnumerator GravitizableUnhighlight(IGravitizable gravitizable, float hoverDistance)
-    {
-        while (
-            ReferenceEquals(gravitizable, Utils.RaycastForGravitizable(transform, isHolding: PlayerInteract.IsHolding, maxDistance: hoverDistance)) 
-            && !gravitizable.IsSelected)
-        {
-            yield return new WaitForEndOfFrame();
-        }
-        if (!gravitizable.IsSelected)
-        {
-            gravitizable.SetFrame(Color.white, false);
-        }
-        linkHighlighting = false;
     }
 
     IEnumerator HoldableUnhighlight(IHoldable holdable)

@@ -19,6 +19,7 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] float pickupForce = 150f;
 
     public bool IsHolding => heldObject != null;
+    public IGravitizable HeldGravitizable => heldScript as IGravitizable;
 
     GameObject heldObject;
     Rigidbody heldRigidbody;
