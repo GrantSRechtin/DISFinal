@@ -138,6 +138,14 @@ public class LinkControlSlider : RewindableBase, IInteractible
                 movingCameraToInteraction = false;
             }
         }
+
+        // Enable frame constantly while interacting
+        if (!interacting) return;
+
+        foreach (Renderer renderer in frameRenderers)
+        {
+            renderer.enabled = true;
+        }
     }
 
     public void StartInteract()
@@ -189,6 +197,12 @@ public class LinkControlSlider : RewindableBase, IInteractible
 
         foreach (Collider playerCollider in playerColliders)
             playerCollider.enabled = true;
+
+        // Disable frame once
+        foreach (Renderer renderer in frameRenderers)
+        {
+            renderer.enabled = false;
+        }
     }
 
     void OnGravityControl(float direction)
