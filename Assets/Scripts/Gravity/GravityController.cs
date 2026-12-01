@@ -84,6 +84,16 @@ public class GravityController : RewindableBase
 
     public event Action GravLinksChanged;
 
+    public void SetLinkCapabilities(int linkNum, bool linkControllable, bool modeControllable)
+    {
+        GravLink link = gravLinks[linkNum];
+        link.linkControllable = linkControllable;
+        link.modeControllable = modeControllable;
+        gravLinks[linkNum] = link;
+
+        GravLinksChanged?.Invoke();
+    }
+
     List<Timestep> timesteps = new();
 
     public override void OnTimeStarted()
