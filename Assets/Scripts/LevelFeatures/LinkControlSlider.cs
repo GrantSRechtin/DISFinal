@@ -23,6 +23,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
     PlayerCamera playerCamera;
     PlayerActions playerActions;
     PlayerMovement playerMovement;
+    Crosshair crosshair;
     Rigidbody rb;
     Collider[] playerColliders = System.Array.Empty<Collider>();
 
@@ -62,6 +63,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
         playerCamera = FindFirstObjectByType<PlayerCamera>();
         playerActions = FindFirstObjectByType<PlayerActions>();
         playerMovement = FindFirstObjectByType<PlayerMovement>();
+        crosshair = FindFirstObjectByType<Crosshair>();
 
         player = playerMovement.gameObject;
         rb = player.GetComponent<Rigidbody>();
@@ -183,6 +185,11 @@ public class LinkControlSlider : RewindableBase, IInteractible
         cameraTargetRotation = cameraPosition.rotation;
         cameraMoveElapsed = 0f;
         movingCameraToInteraction = true;
+
+        // Switch to slider linkNum
+        gc.currentLinkNum = linkNum;
+        gc.isUsingPlayerLinkNum = false;
+        crosshair.UpdateAction();
         
         // Enable new controls
         input.GravityControlPerformed += OnGravityControl;
@@ -196,6 +203,11 @@ public class LinkControlSlider : RewindableBase, IInteractible
         // Disable new controls
         input.GravityControlPerformed -= OnGravityControl;
         input.GravityReleasePerformed -= OnGravityRelease;
+
+        // Switch Back to player linkNum
+        gc.currentLinkNum = gc.currentPlayerLinkNum;
+        gc.isUsingPlayerLinkNum = true;
+        crosshair.UpdateAction();
 
         // Enable movement and other controls
         playerCamera.enabled = true;

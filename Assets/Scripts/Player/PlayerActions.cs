@@ -53,7 +53,7 @@ public class PlayerActions : MonoBehaviour
     void OnSelectPressed()
     {
         // Disable multiselect if enabled
-        gc.ChangeCurrentLink(gc.currentLinkNum);
+        gc.ChangeCurrentLink(gc.currentPlayerLinkNum);
 
         // Clear current link
         gc.PlayerClearCurrentLink();
@@ -69,10 +69,10 @@ public class PlayerActions : MonoBehaviour
     void OnSelectReleased()
     {
         // Disable multiselect if enabled
-        gc.ChangeCurrentLink(gc.currentLinkNum);
+        gc.ChangeCurrentLink(gc.currentPlayerLinkNum);
         
         // Get current link
-        GravLink currentLink = gc.gravLinks[gc.currentLinkNum];
+        GravLink currentLink = gc.gravLinks[gc.currentPlayerLinkNum];
 
         // Do nothing if first object wasn't selected
         if (currentLink.gravitizables.Count == 0) return;

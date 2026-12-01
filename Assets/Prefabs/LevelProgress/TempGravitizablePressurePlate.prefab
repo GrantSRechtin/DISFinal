@@ -184,11 +184,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1149400432787062983, guid: a199af580a9ce4a4083a78d98f4b4583, type: 3}
       propertyPath: m_VersionIndex
-      value: 21
+      value: 27
+      objectReference: {fileID: 0}
+    - target: {fileID: 3951012685529570255, guid: a199af580a9ce4a4083a78d98f4b4583, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.073
       objectReference: {fileID: 0}
     - target: {fileID: 6317088556243809805, guid: a199af580a9ce4a4083a78d98f4b4583, type: 3}
       propertyPath: m_Name
-      value: PressurePlate Variant
+      value: TempGravitizablePressurePlate
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

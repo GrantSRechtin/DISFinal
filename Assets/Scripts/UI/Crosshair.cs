@@ -15,7 +15,7 @@ public class Crosshair : MonoBehaviour
     Image leftBack;
     Image right;
     Image rightBack;
-    GravityController gravityController;
+    GravityController gc;
 
     void Awake()
     {
@@ -41,17 +41,17 @@ public class Crosshair : MonoBehaviour
 
     void OnEnable()
     {
-        gravityController = GravityController.Instance;
-        gravityController.GravLinksChanged += UpdateAction;
+        gc = GravityController.Instance;
+        gc.GravLinksChanged += UpdateAction;
         UpdateAction();
     }
 
     void OnDisable()
     {
-        if (gravityController != null)
+        if (gc != null)
         {
-            gravityController.GravLinksChanged -= UpdateAction;
-            gravityController = null;
+            gc.GravLinksChanged -= UpdateAction;
+            gc = null;
         }
     }
 
@@ -61,16 +61,20 @@ public class Crosshair : MonoBehaviour
         {
             if (image.name == imageName) return image;
         }
-
-        Debug.LogError($"Crosshair is missing an Image named '{imageName}'.", this);
         return null;
     }
 
-    void UpdateAction()
+    public void UpdateAction()
     {
         Sprite sprite;
 
-        GravLink currentLink = gravityController.gravLinks[gravityController.currentLinkNum];
+        GravLink currentLink = gc.gravLinks[gc.currentLinkNum];
+
+        if (gc.isUsingPlayerLinkNum && !currentLink.linkControllable)
+        {
+            InactiveCrosshair();
+            return;
+        }
 
         switch (currentLink.mode)
         {
@@ -97,5 +101,18 @@ public class Crosshair : MonoBehaviour
 
         top.color = left.color = firstColor;
         bottom.color = right.color = secondColor;
+    }
+
+    void InactiveCrosshair()
+    {
+        left.sprite      = line;
+        leftBack.sprite  = line;
+        right.sprite     = line;
+        rightBack.sprite = line;
+
+        top.color    = unselectedColor;
+        left.color   = unselectedColor;
+        bottom.color = unselectedColor;
+        right.color  = unselectedColor;
     }
 }

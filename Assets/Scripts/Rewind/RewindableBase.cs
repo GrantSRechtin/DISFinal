@@ -17,7 +17,7 @@ public class RewindableBase : MonoBehaviour, IRewindable
         public Dictionary<int, GravityMode> Modes;
         public Dictionary<int, Vector3> Anchors;
         public bool IsSelected;
-        public int CurrentLinkNum;
+        public int currentPlayerLinkNum;
         public List<IGravitizable>[] GravLinks;
         public GravityMode[] GravModes;
         public IGravitizable LineA;

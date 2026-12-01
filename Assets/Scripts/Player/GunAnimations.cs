@@ -85,7 +85,7 @@ public class GunAnimations : MonoBehaviour
         yield return new WaitForEndOfFrame();
 
         if (gc.multiselect) HighlightAllLinks(true);
-        else HighlightSingleLink(gc.currentLinkNum, true);
+        else HighlightSingleLink(gc.currentPlayerLinkNum, true);
 
         for(int i = 0; i < 3; i++)
         {

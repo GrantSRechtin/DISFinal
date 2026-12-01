@@ -77,6 +77,8 @@ public class GravityController : RewindableBase
 
     // ---------- Stored stuff ---------
     public float maxLinkDistance = 20f;
+    public bool isUsingPlayerLinkNum = true;
+    public int currentPlayerLinkNum = 0;
     public int currentLinkNum = 0;
     public bool multiselect = false;
     public float gravitationalForce = 50f;
@@ -107,7 +109,7 @@ public class GravityController : RewindableBase
         // Add slot capabilities to rewind
         Timestep timestep = new()
         {
-            CurrentLinkNum = currentLinkNum,
+            currentPlayerLinkNum = currentPlayerLinkNum,
             GravLinks = new List<IGravitizable>[gravLinks.Length],
             GravModes = new GravityMode[gravLinks.Length]
         };
@@ -144,7 +146,7 @@ public class GravityController : RewindableBase
             timesteps.Clear();
         }
 
-        currentLinkNum = timestep.CurrentLinkNum;
+        currentPlayerLinkNum = timestep.currentPlayerLinkNum;
         for (int i = 0; i < gravLinks.Length; i++)
         {
             gravLinks[i].gravitizables.Clear();
@@ -165,10 +167,10 @@ public class GravityController : RewindableBase
 
     public void PlayerStartCurrentMode(IGravitizable gravitizableB, Vector3 anchorPoint)
     {
-        if (gravLinks[currentLinkNum].linkControllable) StartCurrentLink(gravitizableB, anchorPoint);
+        if (gravLinks[currentPlayerLinkNum].linkControllable) StartCurrentLink(gravitizableB, anchorPoint);
     }
 
-    public void StartCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => StartLink(currentLinkNum, gravitizableB, anchorPoint);
+    public void StartCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => StartLink(currentPlayerLinkNum, gravitizableB, anchorPoint);
     public void StartLink(int linkNum, IGravitizable gravitizableA, Vector3 anchorPoint)
     {
         ClearLink(linkNum);
@@ -192,10 +194,10 @@ public class GravityController : RewindableBase
 
     public void PlayerEndCurrentMode(IGravitizable gravitizableB, Vector3 anchorPoint)
     {
-        if (gravLinks[currentLinkNum].linkControllable) EndCurrentLink(gravitizableB, anchorPoint);
+        if (gravLinks[currentPlayerLinkNum].linkControllable) EndCurrentLink(gravitizableB, anchorPoint);
     }
 
-    public void EndCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => EndLink(currentLinkNum, gravitizableB, anchorPoint);
+    public void EndCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => EndLink(currentPlayerLinkNum, gravitizableB, anchorPoint);
     public void EndLink(int linkNum, IGravitizable gravitizableB, Vector3 anchorPoint)
     {
         SelectionStyle style = gravLinks[linkNum].style;
@@ -224,10 +226,10 @@ public class GravityController : RewindableBase
 
     public void PlayerSetCurrentLinkMode(GravityMode newMode)
     {
-        if (gravLinks[currentLinkNum].modeControllable) SetCurrentLinkMode(newMode);
+        if (gravLinks[currentPlayerLinkNum].modeControllable) SetCurrentLinkMode(newMode);
     }
 
-    public void SetCurrentLinkMode(GravityMode newMode) => SetLinkMode(currentLinkNum, newMode);
+    public void SetCurrentLinkMode(GravityMode newMode) => SetLinkMode(currentPlayerLinkNum, newMode);
     public void SetLinkMode(int linkNum, GravityMode newMode)
     {
         if (!gravLinks[linkNum].Active()) return;
@@ -241,10 +243,10 @@ public class GravityController : RewindableBase
 
     public void PlayerClearCurrentLink()
     {
-        if (gravLinks[currentLinkNum].linkControllable) ClearCurrentLink();
+        if (gravLinks[currentPlayerLinkNum].linkControllable) ClearCurrentLink();
     }
 
-    public void ClearCurrentLink() => ClearLink(currentLinkNum);
+    public void ClearCurrentLink() => ClearLink(currentPlayerLinkNum);
     public void ClearLink(int linkNum)
     {
         foreach (IGravitizable gravitizable in gravLinks[linkNum].gravitizables)
@@ -265,10 +267,10 @@ public class GravityController : RewindableBase
     public GravLink ChangeCurrentLink(int newLinkNum)
     {
         multiselect = false;
-        currentLinkNum = newLinkNum;
+        currentPlayerLinkNum = newLinkNum;
 
         GravLinksChanged?.Invoke();
-        return gravLinks[currentLinkNum];
+        return gravLinks[currentPlayerLinkNum];
     }
 
     public void EnableMultiselect()

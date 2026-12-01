@@ -67,7 +67,7 @@ public class MouseHover : MonoBehaviour
         }
         // Link Highlight
         GravityController gc = GravityController.Instance;
-        float hoverDistance = (gc.gravLinks[gc.currentLinkNum].gravitizables.Count == 1) ? Mathf.Infinity : linkHoverDistance;
+        float hoverDistance = (gc.gravLinks[gc.currentPlayerLinkNum].gravitizables.Count == 1) ? Mathf.Infinity : linkHoverDistance;
 
         IGravitizable gravitizable = Utils.RaycastForGravitizable(transform, isHolding: PlayerInteract.IsHolding, maxDistance: hoverDistance);
         IGravitizable heldGravitizable = PlayerInteract.HeldGravitizable;
@@ -75,7 +75,7 @@ public class MouseHover : MonoBehaviour
         {
             gravitizable = heldGravitizable;
         }
-        else if (gravitizable != null && (gravitizable.IsSelected || !(gc.gravLinks[gc.currentLinkNum].Length() < gc.maxLinkDistance)))
+        else if (gravitizable != null && (gravitizable.IsSelected || !(gc.gravLinks[gc.currentPlayerLinkNum].Length() < gc.maxLinkDistance)))
         {
             gravitizable = null;
         }
