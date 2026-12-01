@@ -301,9 +301,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -590.0000610351563,
-            "y": 602.5000610351563,
-            "width": 164.50003051757813,
+            "x": -666.0,
+            "y": 600.5,
+            "width": 164.5,
             "height": 34.0
         }
     },
@@ -459,8 +459,8 @@
     "m_customAttributes": [],
     "m_Value": {
         "r": 1.0,
-        "g": 0.0,
-        "b": 0.0,
+        "g": 1.0,
+        "b": 1.0,
         "a": 1.0
     },
     "isMainColor": false,
@@ -545,7 +545,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 0.009999999776482582,
+    "m_Value": 0.029999999329447746,
     "m_FloatType": 1,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
@@ -714,10 +714,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -226.5,
-            "y": 475.0000305175781,
-            "width": 131.5,
-            "height": 94.00003051757813
+            "x": -164.00001525878907,
+            "y": 411.0,
+            "width": 131.50001525878907,
+            "height": 94.0
         }
     },
     "m_Slots": [
@@ -972,10 +972,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -89.00000762939453,
-            "y": 530.5,
-            "width": 208.00003051757813,
-            "height": 302.0
+            "x": -65.0,
+            "y": 534.0,
+            "width": 129.5,
+            "height": 117.99993896484375
         }
     },
     "m_Slots": [
@@ -1089,10 +1089,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -584.0000610351563,
-            "y": 656.5000610351563,
+            "x": -655.0,
+            "y": 644.5,
             "width": 152.5,
-            "height": 173.00006103515626
+            "height": 173.0
         }
     },
     "m_Slots": [
@@ -1346,10 +1346,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -356.0000305175781,
-            "y": 677.5000610351563,
-            "width": 207.99998474121095,
-            "height": 302.0
+            "x": -441.5,
+            "y": 641.5,
+            "width": 129.5,
+            "height": 118.0
         }
     },
     "m_Slots": [
@@ -1471,8 +1471,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -186.00003051757813,
-            "y": 688.5000610351563,
+            "x": -286.0,
+            "y": 694.5,
             "width": 208.0,
             "height": 302.0
         }

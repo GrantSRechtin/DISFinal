@@ -3,11 +3,24 @@ using UnityEngine;
 
 public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
 {
-    [Header("Selection Frame")]
+    [Header("Selection Outline")]
     [SerializeField] GameObject frame;
     public float weight = 1f;
-    Renderer[] frameRenderers = System.Array.Empty<Renderer>();
+    Transform[] highlightedTransforms = System.Array.Empty<Transform>();
+    int[] originalLayers = System.Array.Empty<int>();
     GravityController gravityController;
+
+    static readonly Color32 MixedPoolColor = new(128, 128, 255, 255);
+    const string WhiteOutlineLayerName = "Outlined";
+    const string CyanOutlineLayerName = "OutlineCyan";
+    const string MagentaOutlineLayerName = "OutlineMagenta";
+    const string YellowOutlineLayerName = "OutlineYellow";
+    const string MixedOutlineLayerName = "OutlineMixed";
+    const int WhiteOutlineLayer = 6;
+    const int CyanOutlineLayer = 7;
+    const int MagentaOutlineLayer = 8;
+    const int YellowOutlineLayer = 9;
+    const int MixedOutlineLayer = 11;
 
     public HashSet<int> LinkNums { get; private set; } = new();
     public Dictionary<int, IGravitizable> Partners { get; private set; } = new();
@@ -20,9 +33,31 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
     protected virtual void Awake()
     {
         if (frame == null) frame = FindFrame();
-        if (frame != null) frameRenderers = frame.GetComponentsInChildren<Renderer>(true);
 
-        foreach (Renderer r in frameRenderers) r.enabled = false;
+        if (frame != null)
+        {
+            frame.SetActive(false);
+            Destroy(frame);
+        }
+
+        Transform[] transforms = GetComponentsInChildren<Transform>(true);
+        System.Collections.Generic.List<Transform> transformsToHighlight = new(transforms.Length);
+        foreach (Transform child in transforms)
+        {
+            if (frame == null || (child != frame.transform && !child.IsChildOf(frame.transform)))
+                transformsToHighlight.Add(child);
+        }
+        highlightedTransforms = transformsToHighlight.ToArray();
+
+        originalLayers = new int[highlightedTransforms.Length];
+        for (int i = 0; i < highlightedTransforms.Length; i++)
+            originalLayers[i] = highlightedTransforms[i].gameObject.layer;
+
+        ValidateOutlineLayer(WhiteOutlineLayerName, WhiteOutlineLayer);
+        ValidateOutlineLayer(CyanOutlineLayerName, CyanOutlineLayer);
+        ValidateOutlineLayer(MagentaOutlineLayerName, MagentaOutlineLayer);
+        ValidateOutlineLayer(YellowOutlineLayerName, YellowOutlineLayer);
+        ValidateOutlineLayer(MixedOutlineLayerName, MixedOutlineLayer);
 
         Anchors[0] = transform.position;
         Anchors[1] = transform.position;
@@ -54,7 +89,7 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
     public void Select(SelectionStyle style)
     {
         IsSelected = true;
-        SetFrame(style.color, style.frameScale, true);
+        SetFrame(style.color, true);
     }
 
     public void CheckDeselect()
@@ -158,7 +193,7 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
 
     public void Neutralize(int linkNum) => SetMode(GravityMode.None, linkNum);
 
-    // ---------------- Frame visuals ----------------
+    // ---------------- Outline visuals ----------------
 
     GameObject FindFrame()
     {
@@ -172,39 +207,55 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
 
     public void SetFrame(Color color, bool visible)
     {
-        foreach (Renderer r in frameRenderers)
+        int highlightLayer = visible ? GetOutlineLayer(color) : -1;
+        for (int i = 0; i < highlightedTransforms.Length; i++)
         {
-            r.material.color = color;
-            r.material.SetColor("_EmissionColor", color * 1.5f);
-            r.enabled = visible;
+            highlightedTransforms[i].gameObject.layer = visible
+                ? highlightLayer
+                : originalLayers[i];
         }
     }
 
-    void SetFrame(Color color, Vector3 scale, bool visible)
+    void ValidateOutlineLayer(string layerName, int expectedLayer)
     {
-        if (frame != null) frame.transform.localScale = scale;
-        foreach (Renderer r in frameRenderers)
-        {
-            r.material.color = color;
-            r.material.SetColor("_EmissionColor", color * 1.5f);
-            r.enabled = visible;
-        }
+        if (LayerMask.NameToLayer(layerName) != expectedLayer)
+            Debug.LogError($"The '{layerName}' layer must be configured as layer {expectedLayer} for the outline pass.", this);
+    }
+
+    int GetOutlineLayer(Color color)
+    {
+        Color32 color32 = color;
+        if (color32.r == 255 && color32.g == 255 && color32.b == 255)
+            return WhiteOutlineLayer;
+        if (color32.r == 0 && color32.g == 255 && color32.b == 255)
+            return CyanOutlineLayer;
+        if (color32.r == 255 && color32.g == 0 && color32.b == 255)
+            return MagentaOutlineLayer;
+        if (color32.r == 255 && color32.g == 255 && color32.b == 0)
+            return YellowOutlineLayer;
+        if (color32.r == MixedPoolColor.r && color32.g == MixedPoolColor.g && color32.b == MixedPoolColor.b)
+            return MixedOutlineLayer;
+
+        Debug.LogError($"No outline render layer is configured for color {color}.", this);
+        return WhiteOutlineLayer;
     }
 
     void UpdateFrameColor()
     {
-        int i = 0;
-        Color32 combinedColor = Color.white;
-        foreach(int linkNum in LinkNums)
+        Color color = Color.white;
+        if (LinkNums.Count > 1)
         {
-            Color color = GravityController.Instance.gravLinks[linkNum].style.color;
-
-            float proportion = 1f/(i+1f); i++;
-            Color lerpedColor = Color32.Lerp(combinedColor, color,  proportion);
-
-            combinedColor = i == 0 ? color : lerpedColor;
+            color = MixedPoolColor;
         }
-        SetFrame(combinedColor, IsSelected);
+        else if (LinkNums.Count == 1)
+        {
+            foreach (int linkNum in LinkNums)
+            {
+                color = GravityController.Instance.gravLinks[linkNum].style.color;
+                break;
+            }
+        }
+        SetFrame(color, IsSelected);
     }
 
     // ----------------- Rewindable -----------------
