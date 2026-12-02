@@ -160,7 +160,14 @@ public class LinkControlSlider : RewindableBase, IInteractible
 
     public void StartInteract()
     {
-        if (interacting) return;
+        if (!interacting) StartUsing();
+        else StopUsing();
+    }
+
+    public bool EndInteract() => true;
+
+    void StartUsing()
+    {
         interacting = true;
 
         // Disabled movement and other controls
@@ -196,7 +203,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
         input.GravityReleasePerformed += OnGravityRelease;
     }
 
-    public void EndInteract()
+    void StopUsing()
     {
         interacting = false;
 

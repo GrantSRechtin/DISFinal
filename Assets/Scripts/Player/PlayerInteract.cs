@@ -54,6 +54,13 @@ public class PlayerInteract : MonoBehaviour
 
     void OnInteractPressed()
     {
+        if (heldObject != null)
+        {
+            heldObject.GetComponentInParent<IInteractible>().StartInteract();
+            heldObject = null;
+            return;
+        }
+
         heldObject = RaycastForInteractibleGameObject();
 
         if (heldObject != null)
@@ -102,8 +109,7 @@ public class PlayerInteract : MonoBehaviour
         IInteractible interactible = heldObject.GetComponentInParent<IInteractible>();
         if (interactible != null)
         {
-            interactible.EndInteract();
-            heldObject = null;
+            if (!interactible.EndInteract()) heldObject = null;
             return;
         }
 

@@ -56,7 +56,7 @@ public class UnlockDisplay : RewindableBase, IInteractible
         displayedObject.SetActive(false);
     }
 
-    public void EndInteract()
+    public bool EndInteract()
     {
         interacting = false;
 
@@ -65,6 +65,8 @@ public class UnlockDisplay : RewindableBase, IInteractible
         {
             renderer.enabled = true;
         }
+
+        return false;
     }
 
     void UnlockSlot(int linkNum, bool[] unlocks)

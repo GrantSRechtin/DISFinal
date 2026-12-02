@@ -4,6 +4,6 @@ using UnityEngine;
 public interface IInteractible
 {
     void StartInteract();
-    void EndInteract();
+    bool EndInteract();
     void SetFrame(Color color, bool visible);
 }
