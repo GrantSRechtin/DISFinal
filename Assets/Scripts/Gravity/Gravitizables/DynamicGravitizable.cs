@@ -11,6 +11,9 @@ public class DynamicGravitizable : SingleAnchorGravitizable, IHoldable
     [Header("Gravity")]
     [SerializeField] float pushMultiplier = -0.625f;
     [SerializeField] float minForce = 5f;
+    [SerializeField] float rotationAlignmentStrength = 1f;
+    [SerializeField] float rotationAlignmentDamping = 2f;
+    [SerializeField] bool rotationalMicroAdjustments = true;
 
     Rigidbody rb;
 
@@ -27,9 +30,32 @@ public class DynamicGravitizable : SingleAnchorGravitizable, IHoldable
         if (LinkNums.Count <= 0 || IsTimeStopped || IsHeld) return;
 
         rb.AddForce(LinkForces(), ForceMode.Acceleration);
+        if (rotationalMicroAdjustments) rb.AddTorque(RotationAlignmentTorque(), ForceMode.Acceleration);
     }
 
     // ---------------- Physics ----------------
+
+    Vector3 RotationAlignmentTorque()
+    {
+        Vector3 eulerAngles = rb.rotation.eulerAngles;
+        Quaternion targetRotation = Quaternion.Euler(
+            NearestRightAngle(eulerAngles.x),
+            NearestRightAngle(eulerAngles.y),
+            NearestRightAngle(eulerAngles.z));
+
+        Quaternion rotationDelta = targetRotation * Quaternion.Inverse(rb.rotation);
+        rotationDelta.ToAngleAxis(out float angle, out Vector3 axis);
+        if (angle > 180f)
+        {
+            angle = 360f - angle;
+            axis = -axis;
+        }
+
+        Vector3 alignmentTorque = axis * (angle * Mathf.Deg2Rad * rotationAlignmentStrength);
+        return alignmentTorque - rb.angularVelocity * rotationAlignmentDamping;
+    }
+
+    static float NearestRightAngle(float angle) => Mathf.Floor((angle + 45f) / 90f) * 90f;
 
     Vector3 LinkForces()
     {
@@ -41,30 +67,6 @@ public class DynamicGravitizable : SingleAnchorGravitizable, IHoldable
             totalForce += CalculateForceSimple(anchor, mode);
         }
         return totalForce; 
-    }
-
-    Vector3 CalculateForce(Vector3 targetPosition, GravityMode mode)
-    {
-        Vector3 direction = targetPosition - transform.position;
-
-        float maxD = 20f;
-        float minD = 2f;
-
-        float distance = Mathf.Clamp(direction.magnitude, minD, maxD);
-
-        // Pull: max power at or above max distance
-        // Push: max power at or below min distance
-        float powerRatio = distance / maxD;
-        if (mode == GravityMode.Push) powerRatio = 1f-powerRatio;
-
-        float gravitationalForce = GravityController.Instance.gravitationalForce;
-        Vector3 force = direction.normalized * powerRatio * gravitationalForce;
-        if (force.magnitude < minForce) return Vector3.zero;
-
-        if (mode == GravityMode.Push) force *= pushMultiplier;
-        if (mode == GravityMode.None) force = Vector3.zero;
-
-        return force;
     }
 
     Vector3 CalculateForceSimple(Vector3 targetPosition, GravityMode mode)
