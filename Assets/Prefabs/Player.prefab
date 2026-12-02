@@ -3682,6 +3682,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MouseHover
   input: {fileID: 9001239680924629136}
   crosshair: {fileID: 0}
+  outlineHoverDistance: 20
 --- !u!1 &7670880659290561358
 GameObject:
   m_ObjectHideFlags: 0
@@ -3858,7 +3859,7 @@ MonoBehaviour:
   footstepSounds:
   - {fileID: 8300000, guid: 59b7781691c674ce6afbdc2945d9ba44, type: 3}
   - {fileID: 8300000, guid: 9cef31f8ba3b54499a6b727aa54b0972, type: 3}
-  distancePerStep: 2.5
+  distancePerStep: 2.8
 --- !u!1 &8284315426805285703
 GameObject:
   m_ObjectHideFlags: 0

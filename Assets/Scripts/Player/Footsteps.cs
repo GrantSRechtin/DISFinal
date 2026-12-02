@@ -11,7 +11,9 @@ public class Footsteps : MonoBehaviour
     Vector3 previousPosition;
     float distanceSinceLastStep;
     int nextFootstepIndex;
-    bool wasMovingOnGround;
+    bool wasGrounded;
+    bool wasMovementInput;
+    bool pendingStartStep;
     bool configurationValid = true;
 
     void Awake()
@@ -55,25 +57,40 @@ public class Footsteps : MonoBehaviour
         if (!configurationValid)
             return;
 
-        if (!IsWalkingGrounded())
+        bool isGrounded = IsWalkingGrounded();
+        bool hasMovementInput = playerMovement.HasMovementInput;
+        bool movementStarted = hasMovementInput && !wasMovementInput;
+        wasMovementInput = hasMovementInput;
+
+        if (movementStarted)
+            pendingStartStep = true;
+
+        if (!hasMovementInput)
         {
             distanceSinceLastStep = 0f;
-            wasMovingOnGround = false;
+            pendingStartStep = false;
+            wasGrounded = isGrounded;
             return;
         }
 
-        if (!playerMovement.HasMovementInput)
+        if (!isGrounded)
         {
-            distanceSinceLastStep = 0f;
-            wasMovingOnGround = false;
+            wasGrounded = false;
             return;
         }
 
-        if (!wasMovingOnGround)
+        if (pendingStartStep)
         {
             distanceSinceLastStep = 0f;
-            wasMovingOnGround = true;
+            pendingStartStep = false;
+            wasGrounded = true;
             PlayFootstep();
+            return;
+        }
+
+        if (!wasGrounded)
+        {
+            wasGrounded = true;
             return;
         }
 
