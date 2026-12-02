@@ -8,9 +8,6 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
-    path: Assets/Scenes/Grant.unity
-    guid: 1b8c759d9eeeb1d438bad457d4ed2138
   - enabled: 1
     path: Assets/Scenes/Start Page.unity
     guid: e7b4db06133884fdcbc3742f29f74a3b
@@ -26,15 +23,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level 3.unity
     guid: 40a78f3e16f259b4caeaf646d4204a46
-  - enabled: 0
-    path: Assets/Scenes/Lizzie.unity
-    guid: f93e81111791b764892019d169c605ff
-  - enabled: 0
-    path: Assets/Scenes/Test.unity
-    guid: 19d79e5a8b0d44adf8a15d3779a82a23
-  - enabled: 0
-    path: Assets/Scenes/Grant Launcher Testing.unity
-    guid: dea901b0ee2951f43b77c47be9b81101
+  - enabled: 1
+    path: Assets/Scenes/Level 4.unity
+    guid: de181248074c9734e80a36f8378e8fcd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

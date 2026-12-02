@@ -43,12 +43,6 @@ public class PlayerInputHandler : MonoBehaviour
             if (_instance == null)
             {
                 _instance = FindFirstObjectByType<PlayerInputHandler>();
-
-                if (_instance == null)
-                {
-                    var go = new GameObject("PlayerInputHandler");
-                    _instance = go.AddComponent<PlayerInputHandler>();
-                }
             }
             return _instance;
         }
@@ -79,6 +73,12 @@ public class PlayerInputHandler : MonoBehaviour
         pauseAction             = actions.FindAction("Pause", throwIfNotFound: true);
         restartAction           = actions.FindAction("Restart", throwIfNotFound: true);
         rewindAction            = actions.FindAction("Rewind", throwIfNotFound: true);
+    }
+
+    void OnDestroy()
+    {
+        if (_instance == this)
+            _instance = null;
     }
 
     void OnEnable()

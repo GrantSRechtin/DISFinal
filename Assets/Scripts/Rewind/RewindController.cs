@@ -41,17 +41,29 @@ public class RewindController : MonoBehaviour
 
     private void OnEnable()
     {
-        PlayerInputHandler.Instance.RewindPressed  += OnRewindPressed;
-        PlayerInputHandler.Instance.RewindReleased += OnRewindReleased;
+        input = PlayerInputHandler.Instance;
+        if (input == null)
+        {
+            Debug.LogError("RewindController requires an active PlayerInputHandler.", this);
+            return;
+        }
+
+        input.RewindPressed  += OnRewindPressed;
+        input.RewindReleased += OnRewindReleased;
     }
 
     private void OnDisable()
     {
-        PlayerInputHandler.Instance.RewindPressed  -= OnRewindPressed;
-        PlayerInputHandler.Instance.RewindReleased -= OnRewindReleased;
+        if (input == null)
+            return;
+
+        input.RewindPressed  -= OnRewindPressed;
+        input.RewindReleased -= OnRewindReleased;
+        input = null;
     }
 
     [SerializeField] private GameObject rewindArrow;
+    private PlayerInputHandler input;
 
     private bool timeStopped = false;
     private float rewindSpeedIncreaseTime = 1;
