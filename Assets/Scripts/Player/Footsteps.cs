@@ -90,7 +90,7 @@ public class Footsteps : MonoBehaviour
     {
         AudioClip footstepSound = footstepSounds[nextFootstepIndex];
         nextFootstepIndex = (nextFootstepIndex + 1) % footstepSounds.Length;
-        SoundFXManager.instance.Play2D(footstepSound, 0.03f);
+        SoundFXManager.instance.Play2D(footstepSound, 0.07f);
     }
 
     bool IsWalkingGrounded() => playerMovement.IsGrounded && body.linearVelocity.y <= 0f;

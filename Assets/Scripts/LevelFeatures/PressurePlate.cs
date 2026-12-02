@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PressurePlate : MonoBehaviour
@@ -13,6 +14,7 @@ public class PressurePlate : MonoBehaviour
     Vector3 originalPosition;
     Vector3 pressedPosition;
     Coroutine movementCoroutine;
+    readonly HashSet<Collider> qualifyingColliders = new();
     bool shouldBePressed;
     bool isActivated;
 
@@ -26,21 +28,23 @@ public class PressurePlate : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        // Added check since other objects that weren't gravitizable (player) would cause error
         GravitizableBase gravitizableBase = other.GetComponentInParent<GravitizableBase>();
-        if (gravitizableBase != null && gravitizableBase.weight >= requiredWeight)
-        {
-            MovePlate(true);
-        }
+        if (gravitizableBase == null || gravitizableBase.weight < requiredWeight)
+            return;
+
+        if (qualifyingColliders.Add(other))
+            UpdatePressedState();
     }
 
     void OnTriggerExit(Collider other)
     {
-        GravitizableBase gravitizableBase = other.GetComponentInParent<GravitizableBase>();
-        if (gravitizableBase != null && gravitizableBase.weight >= requiredWeight)
-        {
-            MovePlate(false);
-        }
+        if (qualifyingColliders.Remove(other))
+            UpdatePressedState();
+    }
+
+    void UpdatePressedState()
+    {
+        MovePlate(qualifyingColliders.Count > 0);
     }
 
     void MovePlate(bool pressed)
