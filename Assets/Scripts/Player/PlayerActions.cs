@@ -133,6 +133,7 @@ public class PlayerActions : MonoBehaviour
     void OnChangeCurrentLink(int newLinkNum)
     {
         if (newLinkNum > 2) gc.EnableMultiselect();
+        else if (!gc.gravLinks[newLinkNum].linkControllable) return;
         else gc.ChangeCurrentLink(newLinkNum);
 
         if (canisterChangeClip != null && SoundFXManager.instance != null)
