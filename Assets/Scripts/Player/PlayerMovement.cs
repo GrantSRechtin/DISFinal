@@ -154,6 +154,19 @@ public class PlayerMovement : RewindableBase
         Vector3 overlapBoxCenter = transform.position + (Vector3.down * .1f);
         Vector3 size = new(0.5f,0.125f,0.5f);
         Collider[] groundColliders = Physics.OverlapBox(overlapBoxCenter, size);
-        return groundColliders.Length > 1;
+
+        if (groundColliders.Length > 1) return IsGroundPresentAndNotHeld(groundColliders);
+        else return false;
+    }
+
+    private bool IsGroundPresentAndNotHeld(Collider[] groundColliders)
+    {
+        foreach (Collider collider in groundColliders)
+        {
+            IHoldable holdable = collider.gameObject.GetComponentInParent<IHoldable>();
+
+            if (holdable != null && holdable.IsHeld) return false;
+        }
+        return true;
     }
 }
