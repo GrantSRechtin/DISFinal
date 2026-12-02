@@ -43,6 +43,7 @@ public class DoorOpen : MonoBehaviour
         {
             transform.position = closedPosition + Vector3.up * OpenOffset;
             MoveDoorTo(closedPosition, false);
+            return;
         }
 
         bool hasActivationObject = activationObject != null;
