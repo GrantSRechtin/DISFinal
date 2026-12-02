@@ -63,6 +63,7 @@ public class RewindController : MonoBehaviour
     }
 
     [SerializeField] private GameObject rewindArrow;
+    [SerializeField] private bool active = true;
     private PlayerInputHandler input;
 
     private bool timeStopped = false;
@@ -95,9 +96,12 @@ public class RewindController : MonoBehaviour
     {
         rewindArrow.SetActive(false);
 
-        StartCoroutine(StoreTimestepLoop());
-        StartCoroutine(RewindTimestepLoop());
-        StartCoroutine(RewindSpeedIncreaser());
+        if (active)
+        {
+            StartCoroutine(StoreTimestepLoop());
+            StartCoroutine(RewindTimestepLoop());
+            StartCoroutine(RewindSpeedIncreaser());
+        }
     }
 
     IEnumerator StoreTimestepLoop()

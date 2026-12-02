@@ -249,6 +249,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7755613368353104081, guid: c8a8a3c776b5cee418ff3f696c936cc7, type: 3}
+      propertyPath: active
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7755613368353104081, guid: c8a8a3c776b5cee418ff3f696c936cc7, type: 3}
       propertyPath: rewindArrow
       value: 
       objectReference: {fileID: 4622323883851773287}
@@ -369,6 +373,10 @@ PrefabInstance:
     - target: {fileID: 6206213502515741883, guid: a68088a63be6b634ba8a026d75d5cc01, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6837375396668955393, guid: a68088a63be6b634ba8a026d75d5cc01, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7664439379567216578, guid: a68088a63be6b634ba8a026d75d5cc01, type: 3}
       propertyPath: m_Name
