@@ -7991,7 +7991,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5280740241545414860, guid: e756c249dfb2c4342ba601aa38aa4814, type: 3}
       propertyPath: distancePerStep
-      value: 1.7
+      value: 1.3
       objectReference: {fileID: 0}
     - target: {fileID: 6317540923569049794, guid: e756c249dfb2c4342ba601aa38aa4814, type: 3}
       propertyPath: m_AnchorMax.y
