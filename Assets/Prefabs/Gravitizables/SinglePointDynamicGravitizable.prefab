@@ -138,6 +138,9 @@ MonoBehaviour:
   anchorPosition: {fileID: 0}
   pushMultiplier: -0.625
   minForce: 5
+  rotationAlignmentStrength: 2
+  rotationAlignmentDamping: 2
+  rotationalMicroAdjustments: 1
 --- !u!1 &8995454645401807594
 GameObject:
   m_ObjectHideFlags: 0
