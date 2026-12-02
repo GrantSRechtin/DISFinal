@@ -6,6 +6,7 @@ public class MouseHover : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerInputHandler input;
     [SerializeField] private GameObject crosshair;
+    [SerializeField, Min(0.1f)] float outlineHoverDistance = 20f;
 
     private GameObject hand;
     private GameObject handBack;
@@ -16,6 +17,7 @@ public class MouseHover : MonoBehaviour
     readonly float holdHoverDistance = 4f;
     readonly float interactHoverDistance = 2f;
     IGravitizable hoveredGravitizable;
+    OutlineHighlight hoveredOutline;
     bool holdHighlighting = false;
     bool interactHighlighting = false;
 
@@ -93,6 +95,24 @@ public class MouseHover : MonoBehaviour
 
         if (hoveredGravitizable != null)
             hoveredGravitizable.SetFrame(Color.white, true);
+
+        OutlineHighlight outlineHighlight = Utils.RaycastForOutlineHighlight(
+            transform,
+            isHolding: PlayerInteract.IsHolding,
+            maxDistance: outlineHoverDistance);
+        if (outlineHighlight != null && outlineHighlight.GetComponentInParent<IGravitizable>() != null)
+            outlineHighlight = null;
+
+        if (!ReferenceEquals(hoveredOutline, outlineHighlight))
+        {
+            if (hoveredOutline != null)
+                hoveredOutline.SetHighlighted(false);
+
+            hoveredOutline = outlineHighlight;
+        }
+
+        if (hoveredOutline != null)
+            hoveredOutline.SetHighlighted(true);
     }
 
     IEnumerator InteractibleUnhighlight(IInteractible interactible)

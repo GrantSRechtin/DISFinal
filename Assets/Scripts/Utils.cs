@@ -26,6 +26,13 @@ public static class Utils
         return hit.collider.GetComponentInParent<IInteractible>();
     }
 
+    public static OutlineHighlight RaycastForOutlineHighlight(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
+    {
+        if (isHolding) return null;
+        if (!Physics.Raycast(rayOrigin.position, rayOrigin.forward, out RaycastHit hit, maxDistance)) return null;
+        return hit.collider.GetComponentInParent<OutlineHighlight>();
+    }
+
     public static float RoundTo0625(float value) => Mathf.Round(value / 0.625f) * 0.625f;
 
     public static GameObject FindChild(Transform parent, string childName)

@@ -108,7 +108,7 @@ public class PressurePlate : MonoBehaviour
     {
         if (plateGrindingClip != null && SoundFXManager.instance != null)
         {
-            SoundFXManager.instance.PlayAttached(plateGrindingClip, transform);
+            SoundFXManager.instance.PlayAttached(plateGrindingClip, transform, 0.8f);
         }
     }
 }

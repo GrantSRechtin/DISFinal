@@ -1840,7 +1840,7 @@ PrefabInstance:
       objectReference: {fileID: 668946228}
     - target: {fileID: 1149400432787062983, guid: a199af580a9ce4a4083a78d98f4b4583, type: 3}
       propertyPath: m_VersionIndex
-      value: 60
+      value: 69
       objectReference: {fileID: 0}
     - target: {fileID: 5502085599582968098, guid: a199af580a9ce4a4083a78d98f4b4583, type: 3}
       propertyPath: m_Mesh
