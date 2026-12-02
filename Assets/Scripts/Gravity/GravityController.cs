@@ -268,6 +268,7 @@ public class GravityController : RewindableBase
     {
         multiselect = false;
         currentPlayerLinkNum = newLinkNum;
+        currentLinkNum = newLinkNum;
 
         GravLinksChanged?.Invoke();
         return gravLinks[currentPlayerLinkNum];
