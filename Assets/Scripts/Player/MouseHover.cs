@@ -97,7 +97,7 @@ public class MouseHover : MonoBehaviour
         if (hoveredGravitizable != null)
             hoveredGravitizable.SetFrame(Color.white, true);
 
-        // AI Assisted From Here - Riley
+        // AI Assisted From Here, conceptually understood, patch to switch to shader after quirkiness
 
         OutlineHighlight outlineHighlight = Utils.RaycastForOutlineHighlight(
             transform,

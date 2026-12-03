@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PauseMenuController : MonoBehaviour // Riley
+public class PauseMenuController : MonoBehaviour // AI Generated script using Copilot in VS Code
 {
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject crosshair;

@@ -1,4 +1,4 @@
-//AI Generated Code file with Copilot in VSCode.
+
 
 using System;
 using System.Collections;
@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class SoundFXManager : MonoBehaviour // Riley
+public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilot in VSCode.
 {
     public static SoundFXManager instance;
 

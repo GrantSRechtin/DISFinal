@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class OutlineHighlight : MonoBehaviour // Riley
+public class OutlineHighlight : MonoBehaviour // Transforms array logic AI assisted, rest handwritten
 {
     const string WhiteOutlineLayerName = "Outlined";
 
@@ -9,7 +9,7 @@ public class OutlineHighlight : MonoBehaviour // Riley
     int whiteOutlineLayer;
     bool isHighlighted;
 
-    void Awake()
+    void Awake() 
     {
         whiteOutlineLayer = LayerMask.NameToLayer(WhiteOutlineLayerName);
 

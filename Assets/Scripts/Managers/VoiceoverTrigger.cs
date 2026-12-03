@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class VoiceoverTrigger : MonoBehaviour // Riley
+public class VoiceoverTrigger : MonoBehaviour //Handwritten except for logic to wait for audio completion
 {
     public event Action Activated;
     [SerializeField] private AudioClip voiceoverClip;
