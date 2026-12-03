@@ -18,8 +18,8 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] float pickupRange = 4f;
     [SerializeField] float pickupForce = 150f;
 
-    public bool IsHolding => heldObject != null;
-    public IGravitizable HeldGravitizable => heldScript as IGravitizable;
+    internal bool IsHolding => heldObject != null;
+    internal IGravitizable HeldGravitizable => heldScript as IGravitizable;
 
     GameObject heldObject;
     Rigidbody heldRigidbody;
@@ -138,7 +138,7 @@ public class PlayerInteract : MonoBehaviour
         heldObject = null;
     }
 
-    public void ReleaseInteractible(IInteractible interactible)
+    internal void ReleaseInteractible(IInteractible interactible)
     {
         if (heldObject != null && ReferenceEquals(heldObject.GetComponentInParent<IInteractible>(), interactible))
         {

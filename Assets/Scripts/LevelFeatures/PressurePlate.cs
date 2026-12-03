@@ -7,9 +7,9 @@ public class PressurePlate : MonoBehaviour
 // Sound handwritten, Patch to account for block capsule colliders done by AI as well as the coroutine interruption
 //Lizzie
 {
-    public event Action Activated;
-    public event Action Deactivated;
-    public float pressDepth = 0.1f;
+    internal event Action Activated;
+    internal event Action Deactivated;
+    [SerializeField] private float pressDepth = 0.1f;
     [SerializeField] Transform plateToMove;
     [SerializeField] float requiredWeight =2f;
     [SerializeField] AudioClip plateGrindingClip;

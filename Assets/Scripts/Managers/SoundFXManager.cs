@@ -8,7 +8,7 @@ using UnityEngine.Audio;
 
 public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilot in VSCode.
 {
-    public static SoundFXManager instance;
+    internal static SoundFXManager instance;
 
     [Header("Sound Effect Pool")]
     [SerializeField, Min(1)] private int initialPoolSize = 8;
@@ -37,15 +37,15 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
 
     private sealed class QueuedVoiceover
     {
-        public AudioClip clip;
-        public Action onComplete;
+        internal AudioClip clip;
+        internal Action onComplete;
     }
 
     private sealed class PooledVoice
     {
-        public AudioSource source;
-        public Transform followTarget;
-        public Vector3 localOffset;
+        internal AudioSource source;
+        internal Transform followTarget;
+        internal Vector3 localOffset;
     }
 
     private void Awake()
@@ -101,7 +101,7 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
         maxDistance = Mathf.Max(minDistance, maxDistance);
     }
 
-    public void PlayAt(AudioClip clip, Vector3 position, float volume = 1f)
+    private void PlayAt(AudioClip clip, Vector3 position, float volume = 1f)
     {
         PooledVoice voice = PrepareVoice(clip, volume, true, sfxMixerGroup);
         if (voice == null)
@@ -114,7 +114,7 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
         voice.source.Play();
     }
 
-    public void PlayAttached(
+    internal void PlayAttached(
         AudioClip clip,
         Transform target,
         float volume = 1f,
@@ -138,7 +138,7 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
         voice.source.Play();
     }
 
-    public void Play2D(AudioClip clip, float volume = 1f)
+    internal void Play2D(AudioClip clip, float volume = 1f)
     {
         PooledVoice voice = PrepareVoice(clip, volume, false, sfxMixerGroup);
         if (voice == null)
@@ -151,7 +151,7 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
         voice.source.Play();
     }
 
-    public void QueueVoiceover2D(AudioClip clip, Action onComplete = null)
+    internal void QueueVoiceover2D(AudioClip clip, Action onComplete = null)
     {
         if (clip == null)
         {
@@ -196,7 +196,7 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
         isPlayingQueuedVoiceover = false;
     }
 
-    public void PlayVoiceover2D(AudioClip clip, float volume = 1f)
+    internal void PlayVoiceover2D(AudioClip clip, float volume = 1f)
     {
         PlayVoiceover2DImmediately(clip, volume);
     }
@@ -287,7 +287,7 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
         musicSource.outputAudioMixerGroup = musicMixerGroup;
     }
 
-    public void PlayMusic(AudioClip clip, float volume = 1f)
+    internal void PlayMusic(AudioClip clip, float volume = 1f)
     {
         if (clip == null)
         {
@@ -304,7 +304,7 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
         }
     }
 
-    public void StopMusic()
+    internal void StopMusic()
     {
         if (musicSource != null)
         {
@@ -312,22 +312,22 @@ public class SoundFXManager : MonoBehaviour //AI Generated Code file with Copilo
         }
     }
 
-    public void SetMasterVolume(float volume)
+    internal void SetMasterVolume(float volume)
     {
         SetMixerVolume(masterVolumeParameter, volume);
     }
 
-    public void SetMusicVolume(float volume)
+    internal void SetMusicVolume(float volume)
     {
         SetMixerVolume(musicVolumeParameter, volume);
     }
 
-    public void SetSFXVolume(float volume)
+    internal void SetSFXVolume(float volume)
     {
         SetMixerVolume(sfxVolumeParameter, volume);
     }
 
-    public void SetVoiceoverVolume(float volume)
+    internal void SetVoiceoverVolume(float volume)
     {
         SetMixerVolume(voiceoverVolumeParameter, volume);
     }

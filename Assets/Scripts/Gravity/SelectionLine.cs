@@ -7,15 +7,15 @@ using UnityEngine.Splines.Interpolators;
 /// </summary>
 public class SelectionLine : MonoBehaviour
 {
-    public IGravitizable a;
-    public IGravitizable b;
+    internal IGravitizable a;
+    internal IGravitizable b;
 
-    public Transform head;
-    public int linkNum;
+    [SerializeField] internal Transform head;
+    [SerializeField] internal int linkNum;
 
-    public float length = 0;
+    [SerializeField] internal float length = 0;
 
-    public Color baseColor;
+    [SerializeField] internal Color baseColor;
 
     LineRenderer lineRenderer;
     void Awake()

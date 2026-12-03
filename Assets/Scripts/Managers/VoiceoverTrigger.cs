@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class VoiceoverTrigger : MonoBehaviour //Handwritten except for logic to wait for audio completion
 {
-    public event Action Activated;
+    internal event Action Activated;
     [SerializeField] private AudioClip voiceoverClip;
     [SerializeField] private bool doorOpener;
 

@@ -11,11 +11,11 @@ public class RenderOutline : ScriptableRendererFeature
 {
     // Settings for one outline draw.
     [Serializable]
-    public class OutlinePassSettings
+    private class OutlinePassSettings
     {
-        public string passName; // Name of this draw step.
-        public LayerMask layerMask; // Only draw objects on these layers.
-        public Material material; // Material to use for these objects.
+        [SerializeField] internal string passName; // Name of this draw step.
+        [SerializeField] internal LayerMask layerMask; // Only draw objects on these layers.
+        [SerializeField] internal Material material; // Material to use for these objects.
     }
 
     // Settings saved in the renderer asset. Starts with no draw steps.

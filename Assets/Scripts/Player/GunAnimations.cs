@@ -116,7 +116,7 @@ public class GunAnimations : MonoBehaviour
         }
     }
 
-    public void UpdateCartridgeSize(int linkNum) // AI Assisted - Mostly Understood
+    private void UpdateCartridgeSize(int linkNum) // AI Assisted - Mostly Understood
     {
         Transform body = cartridgeBodies[linkNum];
         if (body == null) return;

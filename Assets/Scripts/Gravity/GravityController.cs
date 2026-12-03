@@ -8,7 +8,7 @@ public class GravityController : MonoBehaviour
     private static GravityController _instance;
 
     // 
-    public static GravityController Instance // AI Assisted - Mostly Understood
+    internal static GravityController Instance // AI Assisted - Mostly Understood
     {
         get
         {
@@ -76,17 +76,17 @@ public class GravityController : MonoBehaviour
     }
 
     // ---------- Stored stuff ---------
-    public float maxLinkDistance = 20f;
-    public bool isUsingPlayerLinkNum = true;
-    public int currentPlayerLinkNum = 0;
-    public int currentLinkNum = 0;
-    public bool multiselect = false;
-    public float gravitationalForce = 50f;
-    public GravLink[] gravLinks = new GravLink[3];
+    [SerializeField] internal float maxLinkDistance = 20f;
+    [SerializeField] internal bool isUsingPlayerLinkNum = true;
+    [SerializeField] internal int currentPlayerLinkNum = 0;
+    [SerializeField] internal int currentLinkNum = 0;
+    [SerializeField] internal bool multiselect = false;
+    [SerializeField] internal float gravitationalForce = 50f;
+    [SerializeField] internal GravLink[] gravLinks = new GravLink[3];
 
-    public event Action GravLinksChanged;
+    internal event Action GravLinksChanged;
 
-    public void SetLinkCapabilities(int linkNum, bool linkControllable, bool modeControllable)
+    internal void SetLinkCapabilities(int linkNum, bool linkControllable, bool modeControllable)
     {
         GravLink link = gravLinks[linkNum];
         link.linkControllable = linkControllable;
@@ -98,13 +98,13 @@ public class GravityController : MonoBehaviour
 
     // ---- Link Starting ----
 
-    public void PlayerStartCurrentMode(IGravitizable gravitizableB, Vector3 anchorPoint)
+    internal void PlayerStartCurrentMode(IGravitizable gravitizableB, Vector3 anchorPoint)
     {
         if (gravLinks[currentPlayerLinkNum].linkControllable) StartCurrentLink(gravitizableB, anchorPoint);
     }
 
-    public void StartCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => StartLink(currentPlayerLinkNum, gravitizableB, anchorPoint);
-    public void StartLink(int linkNum, IGravitizable gravitizableA, Vector3 anchorPoint)
+    private void StartCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => StartLink(currentPlayerLinkNum, gravitizableB, anchorPoint);
+    internal void StartLink(int linkNum, IGravitizable gravitizableA, Vector3 anchorPoint)
     {
         ClearLink(linkNum);
 
@@ -125,13 +125,13 @@ public class GravityController : MonoBehaviour
 
     // ---- Link Ending ----
 
-    public void PlayerEndCurrentMode(IGravitizable gravitizableB, Vector3 anchorPoint)
+    internal void PlayerEndCurrentMode(IGravitizable gravitizableB, Vector3 anchorPoint)
     {
         if (gravLinks[currentPlayerLinkNum].linkControllable) EndCurrentLink(gravitizableB, anchorPoint);
     }
 
-    public void EndCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => EndLink(currentPlayerLinkNum, gravitizableB, anchorPoint);
-    public void EndLink(int linkNum, IGravitizable gravitizableB, Vector3 anchorPoint)
+    private void EndCurrentLink(IGravitizable gravitizableB, Vector3 anchorPoint) => EndLink(currentPlayerLinkNum, gravitizableB, anchorPoint);
+    internal void EndLink(int linkNum, IGravitizable gravitizableB, Vector3 anchorPoint)
     {
         SelectionStyle style = gravLinks[linkNum].style;
 
@@ -149,7 +149,7 @@ public class GravityController : MonoBehaviour
 
     // ---- Link Mode Setting ----
 
-    public void PlayerSetAllLinkModes(GravityMode newMode)
+    internal void PlayerSetAllLinkModes(GravityMode newMode)
     {
         for (int i = 0; i < 3; i++)
         {
@@ -157,13 +157,13 @@ public class GravityController : MonoBehaviour
         }
     }
 
-    public void PlayerSetCurrentLinkMode(GravityMode newMode)
+    internal void PlayerSetCurrentLinkMode(GravityMode newMode)
     {
         if (gravLinks[currentPlayerLinkNum].modeControllable) SetCurrentLinkMode(newMode);
     }
 
-    public void SetCurrentLinkMode(GravityMode newMode) => SetLinkMode(currentPlayerLinkNum, newMode);
-    public void SetLinkMode(int linkNum, GravityMode newMode)
+    private void SetCurrentLinkMode(GravityMode newMode) => SetLinkMode(currentPlayerLinkNum, newMode);
+    internal void SetLinkMode(int linkNum, GravityMode newMode)
     {
         if (!gravLinks[linkNum].Active()) return;
 
@@ -174,13 +174,13 @@ public class GravityController : MonoBehaviour
 
     // ---- Link Clearing ----
 
-    public void PlayerClearCurrentLink()
+    internal void PlayerClearCurrentLink()
     {
         if (gravLinks[currentPlayerLinkNum].linkControllable) ClearCurrentLink();
     }
 
-    public void ClearCurrentLink() => ClearLink(currentPlayerLinkNum);
-    public void ClearLink(int linkNum)
+    private void ClearCurrentLink() => ClearLink(currentPlayerLinkNum);
+    internal void ClearLink(int linkNum)
     {
         foreach (IGravitizable gravitizable in gravLinks[linkNum].gravitizables)
         {
@@ -197,7 +197,7 @@ public class GravityController : MonoBehaviour
         GravLinksChanged?.Invoke();
     }
 
-    public GravLink ChangeCurrentLink(int newLinkNum)
+    internal GravLink ChangeCurrentLink(int newLinkNum)
     {
         multiselect = false;
         currentPlayerLinkNum = newLinkNum;
@@ -207,13 +207,13 @@ public class GravityController : MonoBehaviour
         return gravLinks[currentPlayerLinkNum];
     }
 
-    public void EnableMultiselect()
+    internal void EnableMultiselect()
     {
         multiselect = true;
         GravLinksChanged?.Invoke();
     }
 
-    public void CheckLinkLength(int linkNum)
+    private void CheckLinkLength(int linkNum)
     {
         if (gravLinks[linkNum].Length() > maxLinkDistance)
         {

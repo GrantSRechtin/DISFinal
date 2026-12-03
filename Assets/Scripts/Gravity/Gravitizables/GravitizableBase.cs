@@ -5,7 +5,7 @@ public class GravitizableBase : MonoBehaviour, IGravitizable
 {
     [Header("Selection Outline")]
     [SerializeField] GameObject frame;
-    public float weight = 1f;
+    [SerializeField] internal float weight = 1f;
     Transform[] highlightedTransforms = System.Array.Empty<Transform>();
     int[] originalLayers = System.Array.Empty<int>();
     GravityController gravityController;

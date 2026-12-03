@@ -34,17 +34,17 @@ public class PlayerCamera : MonoBehaviour
         transform.rotation = Quaternion.Euler(new(pitch, yaw, 0));
     }
 
-    public Quaternion GetDirection()
+    internal Quaternion GetDirection()
     {
         return Quaternion.AngleAxis(yaw, Vector3.up);
     }
 
-    public void SetSensitivity(float value)
+    internal void SetSensitivity(float value)
     {
         rotationSpeed = value;
     }
 
-    public void SetRotation(Quaternion rotation)
+    internal void SetRotation(Quaternion rotation)
     {
         transform.rotation = rotation;
         Vector3 eulerAngles = rotation.eulerAngles;

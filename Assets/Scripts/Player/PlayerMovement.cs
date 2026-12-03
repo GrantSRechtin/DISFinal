@@ -22,8 +22,8 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody rb;
     private bool jumpRequested;
-    public bool IsGrounded => OnGround();
-    public bool HasMovementInput => input.Move.sqrMagnitude > 0f;
+    internal bool IsGrounded => OnGround();
+    internal bool HasMovementInput => input.Move.sqrMagnitude > 0f;
 
     private void Awake()
     {

@@ -14,27 +14,27 @@ using UnityEngine.SceneManagement;
 public class PlayerInputHandler : MonoBehaviour
 {
     // --- Continuous input: other scripts POLL these every frame ---
-    public Vector2 Move { get; private set; }
-    public Vector2 Look { get; private set; }
+    internal Vector2 Move { get; private set; }
+    internal Vector2 Look { get; private set; }
 
     // --- Discrete input: other scripts SUBSCRIBE to these ---
-    public event Action JumpPressed;
-    public event Action InteractPressed;
-    public event Action InteractReleased;
-    public event Action SelectPressed;
-    public event Action SelectReleased;
-    public event Action<float> GravityControlPerformed;
-    public event Action GravityReleasePerformed;
-    public event Action<int> ChangeCurrentLinkPerformed;
-    public event Action PausePerformed;
-    public event Action RestartPerformed;
+    internal event Action JumpPressed;
+    internal event Action InteractPressed;
+    internal event Action InteractReleased;
+    internal event Action SelectPressed;
+    internal event Action SelectReleased;
+    internal event Action<float> GravityControlPerformed;
+    internal event Action GravityReleasePerformed;
+    internal event Action<int> ChangeCurrentLinkPerformed;
+    internal event Action PausePerformed;
+    internal event Action RestartPerformed;
 
     PlayerInput playerInput;
     InputAction moveAction, lookAction, jumpAction, interactAction, selectAction, gravityControlAction, gravityReleaseAction, changeCurrentLinkAction, pauseAction, restartAction;
 
     private static PlayerInputHandler _instance;
 
-    public static PlayerInputHandler Instance
+    internal static PlayerInputHandler Instance
     {
         get
         {
@@ -142,6 +142,6 @@ public class PlayerInputHandler : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
     // --- Helpers so other systems (pause menu, cutscenes) never touch PlayerInput directly ---
-    public void EnableGameplayInput() => playerInput.SwitchCurrentActionMap("Player");
-    public void EnableUIInput()       => playerInput.SwitchCurrentActionMap("UI");
+    private void EnableGameplayInput() => playerInput.SwitchCurrentActionMap("Player");
+    private void EnableUIInput()       => playerInput.SwitchCurrentActionMap("UI");
 }

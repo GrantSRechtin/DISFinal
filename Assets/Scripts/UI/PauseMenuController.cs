@@ -49,7 +49,7 @@ public class PauseMenuController : MonoBehaviour // AI Generated script using Co
             PauseGame();
     }
 
-    public void PauseGame()
+    private void PauseGame()
     {
         pauseMenu.SetActive(true);
         SetPaused(true);

@@ -64,7 +64,7 @@ public class Crosshair : MonoBehaviour
         return null;
     }
 
-    public void UpdateAction()
+    internal void UpdateAction()
     {
         Sprite sprite;
 

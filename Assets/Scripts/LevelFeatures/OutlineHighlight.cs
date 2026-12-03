@@ -19,7 +19,7 @@ public class OutlineHighlight : MonoBehaviour // Transforms array logic AI assis
             originalLayers[i] = highlightedTransforms[i].gameObject.layer;
     }
 
-    public void SetHighlighted(bool highlighted)
+    internal void SetHighlighted(bool highlighted)
     {
         if (isHighlighted == highlighted)
             return;

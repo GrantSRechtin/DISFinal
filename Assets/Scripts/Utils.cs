@@ -3,16 +3,16 @@ using UnityEngine;
 
 public enum GravityMode { None, Pull, Push }
 
-public static class Utils
+internal static class Utils
 {
-    public static IGravitizable RaycastForGravitizable(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
+    internal static IGravitizable RaycastForGravitizable(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
     {
         if (isHolding) return null;
         if (!Physics.Raycast(rayOrigin.position, rayOrigin.forward, out RaycastHit hit, maxDistance)) return null;
         return hit.collider.GetComponentInParent<IGravitizable>();
     }
 
-    public static IHoldable RaycastForHoldable(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
+    internal static IHoldable RaycastForHoldable(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
     {
         if (isHolding) return null;
         if (!Physics.Raycast(rayOrigin.position, rayOrigin.forward, out RaycastHit hit, maxDistance)) return null;
@@ -21,23 +21,23 @@ public static class Utils
         return holdable;
     }
 
-    public static IInteractible RaycastForInteractible(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
+    internal static IInteractible RaycastForInteractible(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
     {
         if (isHolding) return null;
         if (!Physics.Raycast(rayOrigin.position, rayOrigin.forward, out RaycastHit hit, maxDistance)) return null;
         return hit.collider.GetComponentInParent<IInteractible>();
     }
 
-    public static OutlineHighlight RaycastForOutlineHighlight(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
+    internal static OutlineHighlight RaycastForOutlineHighlight(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
     {
         if (isHolding) return null;
         if (!Physics.Raycast(rayOrigin.position, rayOrigin.forward, out RaycastHit hit, maxDistance)) return null;
         return hit.collider.GetComponentInParent<OutlineHighlight>();
     }
 
-    public static float RoundTo0625(float value) => Mathf.Round(value / 0.625f) * 0.625f;
+    internal static float RoundTo0625(float value) => Mathf.Round(value / 0.625f) * 0.625f;
 
-    public static GameObject FindChild(Transform parent, string childName)
+    internal static GameObject FindChild(Transform parent, string childName)
     {
         foreach (Transform child in parent.GetComponentsInChildren<Transform>(true))
         {
@@ -62,19 +62,19 @@ public struct SelectionStyle
 }
 
 [System.Serializable]
-public struct GravLink
+internal struct GravLink
 {
-    public List<IGravitizable> gravitizables;
+    internal List<IGravitizable> gravitizables;
 
-    public GravityMode mode;
-    public SelectionStyle style;
-    public GameObject line;
-    public int linkNum;
+    [SerializeField] internal GravityMode mode;
+    [SerializeField] internal SelectionStyle style;
+    [SerializeField] internal GameObject line;
+    [SerializeField] internal int linkNum;
 
-    public bool linkControllable;
-    public bool modeControllable;
+    [SerializeField] internal bool linkControllable;
+    [SerializeField] internal bool modeControllable;
 
-    public GravLink(SelectionStyle style, GameObject line, int linkNum, bool[] capabilities)
+    internal GravLink(SelectionStyle style, GameObject line, int linkNum, bool[] capabilities)
     {
         gravitizables = new();
         mode = GravityMode.None;
@@ -90,17 +90,17 @@ public struct GravLink
         lineScript.baseColor = style.color;
     }
 
-    public readonly bool Active()
+    internal readonly bool Active()
     {
         return gravitizables.Count == 2;
     }
 
-    public readonly bool Contains(IGravitizable gravitizable)
+    internal readonly bool Contains(IGravitizable gravitizable)
     {
         return gravitizables.Contains(gravitizable);
     }
 
-    public readonly IGravitizable GetPartner(IGravitizable gravitizable)
+    internal readonly IGravitizable GetPartner(IGravitizable gravitizable)
     {
         if (!gravitizables.Contains(gravitizable)) return null;
         foreach (IGravitizable i in gravitizables)
@@ -113,7 +113,7 @@ public struct GravLink
         return null;
     }
 
-    public readonly float Length()
+    internal readonly float Length()
     {
         return line.GetComponent<SelectionLine>().length;
     }
