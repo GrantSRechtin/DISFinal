@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class PressurePlate : MonoBehaviour 
-// Sound handwritten, Patch to account for block capsule colliders done by AI 
+// Sound handwritten, Patch to account for block capsule colliders done by AI as well as the coroutine interruption
 //Lizzie
 {
     public event Action Activated;

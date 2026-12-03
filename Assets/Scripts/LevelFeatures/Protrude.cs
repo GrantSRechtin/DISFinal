@@ -13,16 +13,6 @@ public class Protrude : MonoBehaviour // Riley
     Coroutine movementCoroutine;
     void Awake()
     {
-        if (pressurePlate == null)
-        {
-            Debug.LogError("Assign a pressure plate.", this);
-        }
-
-        if (direction.sqrMagnitude == 0f)
-        {
-            Debug.LogError("Protrusion direction must not be zero.", this);
-        }
-
         originalPosition = transform.position;
         protrudedPosition = originalPosition + direction.normalized * amount;
     }
