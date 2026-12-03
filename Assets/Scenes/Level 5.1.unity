@@ -2831,6 +2831,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 239600827}
+    - target: {fileID: 1412564024494418392, guid: 0411a3222edc11044aade8acd9febfa5, type: 3}
+      propertyPath: m_VersionIndex
+      value: 21
+      objectReference: {fileID: 0}
     - target: {fileID: 5459449577013813010, guid: 0411a3222edc11044aade8acd9febfa5, type: 3}
       propertyPath: m_Name
       value: DoorPressurePlate
