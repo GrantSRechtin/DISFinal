@@ -7264,21 +7264,37 @@ PrefabInstance:
       propertyPath: m_Name
       value: VoiceoverTrigger
       objectReference: {fileID: 0}
+    - target: {fileID: 4184881945500507481, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
+      propertyPath: m_Size.y
+      value: 3.1998086
+      objectReference: {fileID: 0}
+    - target: {fileID: 4184881945500507481, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
+      propertyPath: m_Size.z
+      value: 5.0526967
+      objectReference: {fileID: 0}
+    - target: {fileID: 4184881945500507481, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
+      propertyPath: m_Center.y
+      value: 1.0999043
+      objectReference: {fileID: 0}
+    - target: {fileID: 4184881945500507481, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
+      propertyPath: m_Center.z
+      value: 0.29841495
+      objectReference: {fileID: 0}
     - target: {fileID: 5672709698933355499, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
       propertyPath: voiceoverClip
       value: 
-      objectReference: {fileID: 8300000, guid: 7b265dc3384024ab699153bce4149a54, type: 3}
+      objectReference: {fileID: 8300000, guid: c0237e450479148eda9952681936f262, type: 3}
     - target: {fileID: 8545723683774133627, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.1
+      value: -4.53
       objectReference: {fileID: 0}
     - target: {fileID: 8545723683774133627, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.2542342
+      value: 0.59
       objectReference: {fileID: 0}
     - target: {fileID: 8545723683774133627, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.425
+      value: 7.25
       objectReference: {fileID: 0}
     - target: {fileID: 8545723683774133627, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
       propertyPath: m_LocalRotation.w
