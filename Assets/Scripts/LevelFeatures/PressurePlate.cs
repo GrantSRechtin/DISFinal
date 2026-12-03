@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PressurePlate : MonoBehaviour // Riley & Lizzie
+public class PressurePlate : MonoBehaviour 
+// Sound handwritten, Patch to account for block capsule colliders done by AI 
+//Lizzie
 {
     public event Action Activated;
     public event Action Deactivated;

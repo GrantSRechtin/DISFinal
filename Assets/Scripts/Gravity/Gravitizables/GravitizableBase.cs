@@ -205,7 +205,7 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
         }
     }
 
-    int GetOutlineLayer(Color color) // Riley
+    int GetOutlineLayer(Color color) // AI assisted but fully understood 
     {
         Color32 color32 = color;
         if (color32.r == 255 && color32.g == 255 && color32.b == 255)
