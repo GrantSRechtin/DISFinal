@@ -69,7 +69,7 @@ MonoBehaviour:
   pressDepth: 0.05
   plateToMove: {fileID: 4579014187363938346}
   requiredWeight: 0.5
-  plateGrindingClip: {fileID: 8300000, guid: 4149fdfd3ff064dbaa06c63a5d7f97d0, type: 3}
+  plateGrindingClip: {fileID: 8300000, guid: 00d86fd7c2e56ea4fa4e81f874eca998, type: 3}
 --- !u!1 &1779809782186662515
 GameObject:
   m_ObjectHideFlags: 0

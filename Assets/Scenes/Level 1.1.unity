@@ -665,7 +665,7 @@ PrefabInstance:
       objectReference: {fileID: 269424481}
     - target: {fileID: 1149400432787062983, guid: a199af580a9ce4a4083a78d98f4b4583, type: 3}
       propertyPath: m_VersionIndex
-      value: 21
+      value: 27
       objectReference: {fileID: 0}
     - target: {fileID: 5502085599582968098, guid: a199af580a9ce4a4083a78d98f4b4583, type: 3}
       propertyPath: m_Mesh
@@ -1642,6 +1642,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1315547452}
+    - target: {fileID: 1412564024494418392, guid: 0411a3222edc11044aade8acd9febfa5, type: 3}
+      propertyPath: m_VersionIndex
+      value: 24
+      objectReference: {fileID: 0}
     - target: {fileID: 5459449577013813010, guid: 0411a3222edc11044aade8acd9febfa5, type: 3}
       propertyPath: m_Name
       value: LargePressurePlate
@@ -2019,6 +2023,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
+      propertyPath: moveSound
+      value: 
+      objectReference: {fileID: 8300000, guid: cfdbf6571d7244e4198f1b135bb081cd, type: 3}
+    - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
       propertyPath: direction.x
       value: 0
       objectReference: {fileID: 0}
@@ -2208,6 +2216,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2006041647}
+    - target: {fileID: 6007693664763572404, guid: 8e663f0e621a3ef489d76d1070541cc8, type: 3}
+      propertyPath: m_VersionIndex
+      value: 24
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4311,6 +4323,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
+      propertyPath: moveSound
+      value: 
+      objectReference: {fileID: 8300000, guid: cfdbf6571d7244e4198f1b135bb081cd, type: 3}
+    - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
       propertyPath: direction.x
       value: 0
       objectReference: {fileID: 0}
@@ -4714,6 +4730,10 @@ PrefabInstance:
       propertyPath: amount
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
+      propertyPath: moveSound
+      value: 
+      objectReference: {fileID: 8300000, guid: cfdbf6571d7244e4198f1b135bb081cd, type: 3}
     - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
       propertyPath: direction.x
       value: 0
