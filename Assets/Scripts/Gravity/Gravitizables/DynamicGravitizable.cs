@@ -9,8 +9,7 @@ using UnityEngine;
 public class DynamicGravitizable : SingleAnchorGravitizable, IHoldable
 {
     [Header("Gravity")]
-    [SerializeField] float pushMultiplier = -0.625f;
-    [SerializeField] float minForce = 5f;
+    [SerializeField] float pushMultiplier = -1f;
     [SerializeField] float rotationAlignmentStrength = 1f;
     [SerializeField] float rotationAlignmentDamping = 2f;
     [SerializeField] bool rotationalMicroAdjustments = true;

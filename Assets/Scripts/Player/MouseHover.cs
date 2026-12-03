@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -69,6 +70,7 @@ public class MouseHover : MonoBehaviour
         // Link Highlight
         GravityController gc = GravityController.Instance;
         float hoverDistance = (gc.gravLinks[gc.currentPlayerLinkNum].gravitizables.Count == 1) ? Mathf.Infinity : linkHoverDistance;
+        hoverDistance = HasLinks() ? linkHoverDistance : 0.1f;
 
         IGravitizable gravitizable = Utils.RaycastForGravitizable(transform, isHolding: PlayerInteract.IsHolding, maxDistance: hoverDistance);
         IGravitizable heldGravitizable = PlayerInteract.HeldGravitizable;
@@ -114,6 +116,16 @@ public class MouseHover : MonoBehaviour
 
         if (hoveredOutline != null)
             hoveredOutline.SetHighlighted(true);
+    }
+
+    bool HasLinks()
+    {
+        GravLink[] links = GravityController.Instance.gravLinks;
+        foreach (GravLink link in links)
+        {
+            if (link.linkControllable) return true;
+        }
+        return false;
     }
 
     IEnumerator InteractibleUnhighlight(IInteractible interactible)

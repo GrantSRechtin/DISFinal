@@ -2,7 +2,7 @@ using UnityEngine;
 using UnitySceneManager = UnityEngine.SceneManagement.SceneManager;
 
 [RequireComponent(typeof(Collider))]
-public class NextLevelTrigger : MonoBehaviour // Riley
+public class NextLevelTrigger : MonoBehaviour // Handwritten
 {
     private bool isLoadingScene;
 
@@ -33,12 +33,4 @@ public class NextLevelTrigger : MonoBehaviour // Riley
         UnitySceneManager.LoadScene(nextBuildIndex);
     }
 
-    private void OnValidate()
-    {
-        Collider trigger = GetComponent<Collider>();
-        // if (trigger != null && !trigger.isTrigger)
-        // {
-        //     Debug.LogWarning("NextLevelTrigger requires its Collider to have Is Trigger enabled.", this);
-        // }
-    }
 }

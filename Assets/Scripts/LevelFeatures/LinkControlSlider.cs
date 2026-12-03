@@ -180,6 +180,9 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
     {
         interacting = true;
 
+        // Let right click disable
+        input.SelectPressed += StartInteract;
+
         // Disabled movement and other controls
         playerCamera.enabled = false;
         playerMovement.enabled = false;
@@ -216,6 +219,9 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
     void StopUsing() // AI Assisted - Fully Understood
     {
         interacting = false;
+
+        // Let right click disable
+        input.SelectPressed -= StartInteract;
 
         // Disable new controls
         input.GravityControlPerformed -= OnGravityControl;

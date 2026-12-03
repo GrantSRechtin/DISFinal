@@ -1,12 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-public class Protrude : MonoBehaviour // Riley
+public class Protrude : MonoBehaviour // Mostly handwritten with some AI help with coroutine interruption, based on door logic
 {
     [SerializeField] PressurePlate pressurePlate;
     [SerializeField] Vector3 direction = Vector3.up;
     [SerializeField] float amount = 1f;
     [SerializeField] float duration = 1f;
+    [SerializeField] AudioClip protrudeSound;
 
     Vector3 originalPosition;
     Vector3 protrudedPosition;
@@ -44,11 +45,21 @@ public class Protrude : MonoBehaviour // Riley
     void ProtrudeItem()
     {
         MoveTo(protrudedPosition);
+
+        if (protrudeSound != null)
+        {
+            SoundFXManager.instance.PlayAttached(protrudeSound, transform);
+        }
+            
     }
 
     void RetractItem()
     {
         MoveTo(originalPosition);
+         if (protrudeSound != null)
+        {
+            SoundFXManager.instance.PlayAttached(protrudeSound, transform);
+        }
     }
 
     void MoveTo(Vector3 targetPosition)
