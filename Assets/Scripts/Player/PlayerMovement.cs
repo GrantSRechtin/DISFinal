@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -6,7 +5,7 @@ using UnityEngine;
 /// never touches the Input System directly.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
-public class PlayerMovement : RewindableBase
+public class PlayerMovement : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerInputHandler input;
@@ -23,8 +22,6 @@ public class PlayerMovement : RewindableBase
 
     private Rigidbody rb;
     private bool jumpRequested;
-    readonly List<Timestep> timesteps = new();
-
     public bool IsGrounded => OnGround();
     public bool HasMovementInput => input.Move.sqrMagnitude > 0f;
 
@@ -33,82 +30,25 @@ public class PlayerMovement : RewindableBase
         rb = GetComponent<Rigidbody>();
     }
 
-    protected override void OnEnable()
+    private void OnEnable()
     {
-        base.OnEnable();
         input.JumpPressed += RequestJump;
     }
 
-    protected override void OnDisable()
+    private void OnDisable()
     {
-        base.OnDisable();
         input.JumpPressed -= RequestJump;
     }
 
     private void RequestJump()
     {
-        if (!IsTimeStopped) jumpRequested = true;
+        jumpRequested = true;
     }
 
     private void FixedUpdate()
     {
-        if (IsTimeStopped) return;
-
         ApplyMovement();
         ApplyJump();
-    }
-
-    public override void OnTimeStarted()
-    {
-        base.OnTimeStarted();
-        rb.WakeUp();
-    }
-
-    public override void OnTimeStopped()
-    {
-        base.OnTimeStopped();
-        rb.Sleep();
-    }
-
-    public override void OnStoreTimestep()
-    {
-        timesteps.Add(new Timestep
-        {
-            Position = rb.position,
-            Rotation = rb.rotation,
-            LinearVelocity = rb.linearVelocity,
-            AngularVelocity = rb.angularVelocity
-        });
-    }
-
-    public override void OnRewindTimestep(int steps)
-    {
-        if (timesteps.Count == 0) return;
-
-        Timestep timestep;
-        if (timesteps.Count > steps)
-        {
-            int lastIndex = timesteps.Count - steps;
-            timestep = timesteps[lastIndex];
-
-            while(timesteps.Count > lastIndex+1)
-            {
-                timesteps.RemoveAt(timesteps.Count-1);
-            }
-            timesteps.RemoveAt(lastIndex);
-        }
-        else
-        {
-            int lastIndex = 0;
-            timestep = timesteps[lastIndex];
-            timesteps.Clear();
-        }
-
-        rb.position = timestep.Position;
-        rb.rotation = timestep.Rotation;
-        rb.linearVelocity = timestep.LinearVelocity;
-        rb.angularVelocity = timestep.AngularVelocity;
-        jumpRequested = false;
     }
 
     private void ApplyMovement() // AI Assisted - Somewhat Understood

@@ -274,7 +274,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d0098b486e97964a81b45dd5394912f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockDisplay
-  IsTimeStopped: 0
   slot1Unlocks: 0100
   slot2Unlocks: 0000
   slot3Unlocks: 0000

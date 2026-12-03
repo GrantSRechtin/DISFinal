@@ -4601,7 +4601,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 234cb0b18df8ae5429277d84d2f10391, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SingleAnchorGravitizable
-  IsTimeStopped: 0
   frame: {fileID: 0}
   weight: 1
   anchorPosition: {fileID: 0}

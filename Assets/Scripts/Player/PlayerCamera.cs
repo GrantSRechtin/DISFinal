@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -6,7 +5,7 @@ using UnityEngine;
 /// never touches the Input System directly.
 /// </summary>
 [RequireComponent(typeof(Camera))]
-public class PlayerCamera : RewindableBase
+public class PlayerCamera : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerInputHandler input;
@@ -16,8 +15,6 @@ public class PlayerCamera : RewindableBase
 
     private float yaw;
     private float pitch;
-    private List<Timestep> timesteps = new();
-
     private void Awake()
     {
         SetCursorLocked(true);
@@ -27,8 +24,6 @@ public class PlayerCamera : RewindableBase
 
     private void Update()
     {
-        if (IsTimeStopped) return;
-
         Vector2 lookInput = input.Look;
 
         pitch += -lookInput.y * Time.deltaTime * rotationSpeed * 1f;
@@ -37,44 +32,6 @@ public class PlayerCamera : RewindableBase
         pitch = Mathf.Clamp(pitch, -80f, 80f);
 
         transform.rotation = Quaternion.Euler(new(pitch, yaw, 0));
-    }
-
-    public override void OnStoreTimestep()
-    {
-        timesteps.Add(new Timestep
-        {
-            Rotation = transform.rotation
-        });
-    }
-
-    public override void OnRewindTimestep(int steps)
-    {
-        if (timesteps.Count == 0) return;
-
-        Timestep timestep;
-        if (timesteps.Count > steps)
-        {
-            int lastIndex = timesteps.Count - steps;
-            timestep = timesteps[lastIndex];
-
-            while(timesteps.Count > lastIndex+1)
-            {
-                timesteps.RemoveAt(timesteps.Count-1);
-            }
-            timesteps.RemoveAt(lastIndex);
-        }
-        else
-        {
-            int lastIndex = 0;
-            timestep = timesteps[lastIndex];
-            timesteps.Clear();
-        }
-
-        transform.rotation = timestep.Rotation;
-
-        Vector3 eulerAngles = timestep.Rotation.eulerAngles;
-        pitch = Mathf.DeltaAngle(0f, eulerAngles.x);
-        yaw = Mathf.DeltaAngle(0f, eulerAngles.y);
     }
 
     public Quaternion GetDirection()

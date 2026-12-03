@@ -26,7 +26,7 @@ public class DynamicGravitizable : SingleAnchorGravitizable, IHoldable
 
     void FixedUpdate()
     {
-        if (LinkNums.Count <= 0 || IsTimeStopped || IsHeld) return;
+        if (LinkNums.Count <= 0 || IsHeld) return;
 
         rb.AddForce(LinkForces(), ForceMode.Acceleration);
         if (rotationalMicroAdjustments) rb.AddTorque(RotationAlignmentTorque(), ForceMode.Acceleration);
@@ -79,20 +79,6 @@ public class DynamicGravitizable : SingleAnchorGravitizable, IHoldable
         if (mode == GravityMode.None) force = Vector3.zero;
 
         return force;
-    }
-
-    // ----------------- Rewindable -----------------
-
-    public override void OnTimeStarted()
-    {
-        rb.WakeUp();
-        base.OnTimeStarted();
-    }
-
-    public override void OnTimeStopped()
-    {
-        rb.Sleep();
-        base.OnTimeStopped();
     }
 
 }

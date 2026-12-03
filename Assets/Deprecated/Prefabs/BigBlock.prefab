@@ -126,7 +126,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2dbfd2a74e826149ae043183fcd809f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GravitizableBase
-  IsTimeStopped: 0
   frame: {fileID: 7585625599486891721}
 --- !u!1001 &5509970346969885726
 PrefabInstance:

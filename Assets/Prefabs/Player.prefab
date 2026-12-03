@@ -4428,7 +4428,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c43442ec377914a9d6205914339c99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
-  IsTimeStopped: 0
   input: {fileID: 9001239680924629136}
   rotationSpeed: 5
 --- !u!114 &7192139582111506952
@@ -4566,7 +4565,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1cb7749783e627458264d83cdd66933, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  IsTimeStopped: 0
   input: {fileID: 9001239680924629136}
   playerCamera: {fileID: 1012847658231625085}
   speed: 5

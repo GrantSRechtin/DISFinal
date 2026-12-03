@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines.Interpolators;
 
@@ -6,7 +5,7 @@ using UnityEngine.Splines.Interpolators;
 /// Turns player intent into commands on IGravitizable objects.
 /// Holds only "which objects am I holding"; the objects own everything else.
 /// </summary>
-public class SelectionLine : RewindableBase
+public class SelectionLine : MonoBehaviour
 {
     public IGravitizable a;
     public IGravitizable b;
@@ -19,56 +18,14 @@ public class SelectionLine : RewindableBase
     public Color baseColor;
 
     LineRenderer lineRenderer;
-    List<Timestep> timesteps = new();
-
     void Awake()
     {
         lineRenderer = GetComponent<LineRenderer>();
     }
 
-    protected override void OnEnable()
+    void OnEnable()
     {
-        base.OnEnable();
         lineRenderer.enabled = true;
-    }
-
-    public override void OnStoreTimestep()
-    {
-        timesteps.Add(new Timestep
-        {
-            LineA = a,
-            LineB = b,
-            LineVisible = lineRenderer.enabled
-        });
-    }
-
-    public override void OnRewindTimestep(int steps)
-    {
-        if (timesteps.Count == 0) return;
-
-        Timestep timestep;
-        if (timesteps.Count > steps)
-        {
-            int lastIndex = timesteps.Count - steps;
-            timestep = timesteps[lastIndex];
-
-            while(timesteps.Count > lastIndex+1)
-            {
-                timesteps.RemoveAt(timesteps.Count-1);
-            }
-            timesteps.RemoveAt(lastIndex);
-        }
-        else
-        {
-            int lastIndex = 0;
-            timestep = timesteps[lastIndex];
-            timesteps.Clear();
-        }
-
-        a = timestep.LineA;
-        b = timestep.LineB;
-        lineRenderer.enabled = timestep.LineVisible;
-        UpdateColor();
     }
 
     void FixedUpdate()

@@ -526,7 +526,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 754b3bbef1ac7574abf32407240781bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DynamicGravitizable
-  IsTimeStopped: 0
   frame: {fileID: 3200309131748465476}
   anchorPosition: {fileID: 0}
   gravitationalForce: 100

@@ -28,11 +28,9 @@ public class PlayerInputHandler : MonoBehaviour
     public event Action<int> ChangeCurrentLinkPerformed;
     public event Action PausePerformed;
     public event Action RestartPerformed;
-    public event Action RewindPressed;
-    public event Action RewindReleased;
 
     PlayerInput playerInput;
-    InputAction moveAction, lookAction, jumpAction, interactAction, selectAction, gravityControlAction, gravityReleaseAction, changeCurrentLinkAction, pauseAction, restartAction, rewindAction;
+    InputAction moveAction, lookAction, jumpAction, interactAction, selectAction, gravityControlAction, gravityReleaseAction, changeCurrentLinkAction, pauseAction, restartAction;
 
     private static PlayerInputHandler _instance;
 
@@ -72,7 +70,6 @@ public class PlayerInputHandler : MonoBehaviour
 
         pauseAction             = actions.FindAction("Pause", throwIfNotFound: true);
         restartAction           = actions.FindAction("Restart", throwIfNotFound: true);
-        rewindAction            = actions.FindAction("Rewind", throwIfNotFound: true);
     }
 
     void OnDestroy()
@@ -94,8 +91,6 @@ public class PlayerInputHandler : MonoBehaviour
 
         pauseAction.performed             += OnPausePerformed;
         restartAction.performed           += OnRestartPerformed;
-        rewindAction.performed            += OnRewindPerformed;
-        rewindAction.canceled             += OnRewindReleased;
     }
 
     void OnDisable() // AI Assisted - Fully Understood
@@ -111,8 +106,6 @@ public class PlayerInputHandler : MonoBehaviour
 
         pauseAction.performed             -= OnPausePerformed;
         restartAction.performed           -= OnRestartPerformed;
-        rewindAction.performed            -= OnRewindPerformed;
-        rewindAction.canceled             -= OnRewindReleased;
 
         Move = Vector2.zero;
         Look = Vector2.zero;
@@ -148,9 +141,6 @@ public class PlayerInputHandler : MonoBehaviour
         RestartPerformed?.Invoke();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-    void OnRewindPerformed(InputAction.CallbackContext _)          => RewindPressed?.Invoke();
-    void OnRewindReleased(InputAction.CallbackContext _)           => RewindReleased?.Invoke();
-
     // --- Helpers so other systems (pause menu, cutscenes) never touch PlayerInput directly ---
     public void EnableGameplayInput() => playerInput.SwitchCurrentActionMap("Player");
     public void EnableUIInput()       => playerInput.SwitchCurrentActionMap("UI");

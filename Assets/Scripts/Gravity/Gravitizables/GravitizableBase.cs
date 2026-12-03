@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
+public class GravitizableBase : MonoBehaviour, IGravitizable
 {
     [Header("Selection Outline")]
     [SerializeField] GameObject frame;
@@ -53,16 +53,14 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
         Anchors[2] = transform.position;
     }
 
-    protected override void OnEnable()
+    protected virtual void OnEnable()
     {
-        base.OnEnable();
         gravityController = GravityController.Instance;
         gravityController.GravLinksChanged += OnGravLinksChanged;
     }
 
-    protected override void OnDisable()
+    protected virtual void OnDisable()
     {   
-        base.OnDisable();
         if (gravityController != null)
         {
             DisconnectAll();
@@ -239,69 +237,4 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
         SetFrame(color, IsSelected);
     }
 
-    // ----------------- Rewindable -----------------
-
-    List<Timestep> timesteps = new();
-
-    public override void OnStoreTimestep()
-    {
-        Timestep currentTimestep = new()
-        {
-            Position = transform.position,
-            Rotation = transform.rotation,
-            LinearVelocity = TryGetComponent(out Rigidbody rb) ? rb.linearVelocity : Vector3.zero,
-            AngularVelocity = rb != null ? rb.angularVelocity : Vector3.zero,
-            LinkNums = new HashSet<int>(LinkNums),
-            Partners = new Dictionary<int, IGravitizable>(Partners),
-            Modes = new Dictionary<int, GravityMode>(Modes),
-            Anchors = new Dictionary<int, Vector3>(Anchors),
-            IsSelected = IsSelected
-        };
-
-        timesteps.Add(currentTimestep);
-    }
-
-    public override void OnRewindTimestep(int steps)
-    {
-        if (timesteps.Count == 0) return;
-
-        Timestep timestep;
-        if (timesteps.Count > steps)
-        {
-            int lastIndex = timesteps.Count - steps;
-            timestep = timesteps[lastIndex];
-
-            while(timesteps.Count > lastIndex+1)
-            {
-                timesteps.RemoveAt(timesteps.Count-1);
-            }
-            timesteps.RemoveAt(lastIndex);
-        }
-        else
-        {
-            int lastIndex = 0;
-            timestep = timesteps[lastIndex];
-            timesteps.Clear();
-        }
-
-        if (TryGetComponent(out Rigidbody rb))
-        {
-            rb.position = timestep.Position;
-            rb.rotation = timestep.Rotation;
-            rb.linearVelocity = timestep.LinearVelocity;
-            rb.angularVelocity = timestep.AngularVelocity;
-        }
-        else
-        {
-            transform.position = timestep.Position;
-            transform.rotation = timestep.Rotation;
-        }
-
-        LinkNums = timestep.LinkNums;
-        Partners = timestep.Partners;
-        Modes = timestep.Modes;
-        Anchors = timestep.Anchors;
-        IsSelected = timestep.IsSelected;
-        UpdateFrameColor();
-    }
 }

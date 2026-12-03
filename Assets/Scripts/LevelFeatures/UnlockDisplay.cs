@@ -2,7 +2,7 @@ using UnityEngine;
 
 // De AI / Simplify a bit
 
-public class UnlockDisplay : RewindableBase, IInteractible
+public class UnlockDisplay : MonoBehaviour, IInteractible
 {
     [SerializeField] bool[] slot1Unlocks = new bool[2];
     [SerializeField] bool[] slot2Unlocks = new bool[2];
@@ -20,16 +20,6 @@ public class UnlockDisplay : RewindableBase, IInteractible
         if (frame != null) frameRenderers = frame.GetComponentsInChildren<Renderer>(true);
 
         foreach (Renderer r in frameRenderers) r.enabled = false;
-    }
-
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-    }
-
-    protected override void OnDisable()
-    {
-        base.OnDisable();
     }
 
     void Update()
@@ -74,10 +64,6 @@ public class UnlockDisplay : RewindableBase, IInteractible
         GravityController gc = GravityController.Instance;
         gc.SetLinkCapabilities(linkNum, unlocks[0], unlocks[1]);
     }
-
-    public override void OnStoreTimestep() {}
-
-    public override void OnRewindTimestep(int steps) {}
 
     public void SetFrame(Color color, bool visible)
     {

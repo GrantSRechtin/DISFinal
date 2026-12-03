@@ -4,7 +4,7 @@ using UnityEngine;
 
 // De AI / Simplify a bit
 
-public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - Mostly Understood
+public class LinkControlSlider : MonoBehaviour, IInteractible // AI Assisted - Mostly Understood
 {
     [SerializeField] int linkNum;
 
@@ -51,8 +51,6 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
     bool canInstaSwap = true;
     int scrollCountSinceSwap = 0;
 
-    readonly System.Collections.Generic.List<Vector3> sliderTimesteps = new();
-
     void Awake()
     {
         if (frame == null) frame = FindFrame();
@@ -77,9 +75,8 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
         sliderTargetPosition = slider.transform.localPosition;
     }
 
-    protected override void OnEnable() 
+    void OnEnable()
     {
-        base.OnEnable();
         if (interacting && input != null)
         {
             input.GravityControlPerformed += OnGravityControl;
@@ -89,15 +86,13 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
         gc.GravLinksChanged += OnGravLinksChanged;
     }
 
-    protected override void OnDisable()
+    void OnDisable()
     {
         if (input != null)
         {
             input.GravityControlPerformed -= OnGravityControl;
             input.GravityReleasePerformed -= OnGravityRelease;
         }
-        base.OnDisable();
-
         gc.GravLinksChanged -= OnGravLinksChanged;
     }
 
@@ -324,34 +319,6 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
     {
         if (gc != null && linkNum >= 0 && linkNum < gc.gravLinks.Length)
             SetSliderMode(gc.gravLinks[linkNum].mode);
-    }
-
-    public override void OnStoreTimestep() 
-    {
-        if (slider != null)
-            sliderTimesteps.Add(slider.transform.localPosition);
-    }
-
-    public override void OnRewindTimestep(int steps)
-    {
-        if (slider == null || sliderTimesteps.Count == 0) return;
-
-        Vector3 position;
-        if (sliderTimesteps.Count > steps)
-        {
-            int lastIndex = sliderTimesteps.Count - steps;
-            position = sliderTimesteps[lastIndex];
-            while (sliderTimesteps.Count > lastIndex + 1)
-                sliderTimesteps.RemoveAt(sliderTimesteps.Count - 1);
-            sliderTimesteps.RemoveAt(lastIndex);
-        }
-        else
-        {
-            position = sliderTimesteps[0];
-            sliderTimesteps.Clear();
-        }
-
-        sliderTargetPosition = position;
     }
 
     public void SetFrame(Color color, bool visible)

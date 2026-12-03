@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class GravityController : RewindableBase
+public class GravityController : MonoBehaviour
 {
     private static GravityController _instance;
 
@@ -92,73 +92,6 @@ public class GravityController : RewindableBase
         link.linkControllable = linkControllable;
         link.modeControllable = modeControllable;
         gravLinks[linkNum] = link;
-
-        GravLinksChanged?.Invoke();
-    }
-
-    List<Timestep> timesteps = new();
-
-    public override void OnTimeStarted()
-    {
-        base.OnTimeStarted();
-        GravLinksChanged?.Invoke();
-    }
-
-    public override void OnStoreTimestep()
-    {
-        // Add slot capabilities to rewind
-        Timestep timestep = new()
-        {
-            currentPlayerLinkNum = currentPlayerLinkNum,
-            GravLinks = new List<IGravitizable>[gravLinks.Length],
-            GravModes = new GravityMode[gravLinks.Length]
-        };
-
-        for (int i = 0; i < gravLinks.Length; i++)
-        {
-            timestep.GravLinks[i] = new List<IGravitizable>(gravLinks[i].gravitizables);
-            timestep.GravModes[i] = gravLinks[i].mode;
-        }
-
-        timesteps.Add(timestep);
-    }
-
-    public override void OnRewindTimestep(int steps)
-    {
-        if (timesteps.Count == 0) return;
-
-        Timestep timestep;
-        if (timesteps.Count > steps)
-        {
-            int lastIndex = timesteps.Count - steps;
-            timestep = timesteps[lastIndex];
-
-            while(timesteps.Count > lastIndex+1)
-            {
-                timesteps.RemoveAt(timesteps.Count-1);
-            }
-            timesteps.RemoveAt(lastIndex);
-        }
-        else
-        {
-            int lastIndex = 0;
-            timestep = timesteps[lastIndex];
-            timesteps.Clear();
-        }
-
-        currentPlayerLinkNum = timestep.currentPlayerLinkNum;
-        for (int i = 0; i < gravLinks.Length; i++)
-        {
-            gravLinks[i].gravitizables.Clear();
-            gravLinks[i].gravitizables.AddRange(timestep.GravLinks[i]);
-            gravLinks[i].mode = timestep.GravModes[i];
-
-            SelectionLine line = gravLinks[i].line.GetComponent<SelectionLine>();
-            line.a = timestep.GravLinks[i].Count > 0 ? timestep.GravLinks[i][0] : null;
-            line.b = timestep.GravLinks[i].Count > 1 ? timestep.GravLinks[i][1] : null;
-            line.head = head;
-            line.GetComponent<LineRenderer>().enabled = timestep.GravLinks[i].Count > 0;
-        }
 
         GravLinksChanged?.Invoke();
     }

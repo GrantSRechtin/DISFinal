@@ -644,7 +644,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67130a515dbb60f4caf4841f6c66f32d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  IsTimeStopped: 0
   linkNum: 0
   slider: {fileID: 464471905527286256}
   frame: {fileID: 4939683054092710364}
