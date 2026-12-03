@@ -157,7 +157,8 @@ public class PlayerInteract : MonoBehaviour
     GameObject RaycastForHoldableGameObject()
     {
         if (!Physics.Raycast(head.position, head.forward, out RaycastHit hit, pickupRange)) return null;
-        if (hit.collider.GetComponentInParent<IHoldable>() == null) return null;
+        IHoldable holdable = hit.collider.GetComponentInParent<IHoldable>();
+        if (holdable == null || holdable is Component component && component.CompareTag("Environment")) return null;
 
         Rigidbody rigidbody = hit.rigidbody;
         if (rigidbody == null) return null;

@@ -36,6 +36,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Level 5.unity
     guid: 4944fdd5c448545818c68838cc3c1a18
   - enabled: 1
+    path: Assets/Scenes/Level 5.1.unity
+    guid: a66bdd1944a1ce54a95abdf4edefe66b
+  - enabled: 1
     path: Assets/Scenes/Final Level (Sandbox).unity
     guid: ba9f0cde34bde9342a07ab6be91c7a86
   m_configObjects:

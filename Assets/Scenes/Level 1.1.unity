@@ -2038,6 +2038,10 @@ PrefabInstance:
       propertyPath: pressurePlate
       value: 
       objectReference: {fileID: 1431372243}
+    - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
+      propertyPath: protrudeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 293a3558fb47b4e50ae6f101eec8a7e8, type: 3}
     - target: {fileID: 6828994929861858008, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
       propertyPath: m_Name
       value: ProtudingShelf (1)
@@ -4338,6 +4342,10 @@ PrefabInstance:
       propertyPath: pressurePlate
       value: 
       objectReference: {fileID: 936388226}
+    - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
+      propertyPath: protrudeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 293a3558fb47b4e50ae6f101eec8a7e8, type: 3}
     - target: {fileID: 6828994929861858008, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
       propertyPath: m_Name
       value: ProtudingShelf (2)
@@ -4746,6 +4754,10 @@ PrefabInstance:
       propertyPath: pressurePlate
       value: 
       objectReference: {fileID: 1985887654}
+    - target: {fileID: 2201531767750588507, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
+      propertyPath: protrudeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 293a3558fb47b4e50ae6f101eec8a7e8, type: 3}
     - target: {fileID: 6828994929861858008, guid: 52634a1b2b53844ab905fd4fbd46c671, type: 3}
       propertyPath: m_Name
       value: ProtudingShelf

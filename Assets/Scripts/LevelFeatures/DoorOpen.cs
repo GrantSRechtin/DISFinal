@@ -18,6 +18,10 @@ public class DoorOpen : MonoBehaviour
     void Start()
     {
         closedPosition = transform.position;
+        if (barrierAndTrigger != null)
+        {
+            barrierCollider = barrierAndTrigger.GetComponent<Collider>();
+        }
 
         if (isEntrance)
         {
