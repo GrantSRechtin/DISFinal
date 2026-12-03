@@ -80,21 +80,21 @@ public class RewindController : MonoBehaviour
     {
         currentRewindedTicks = 1;
 
-        rewindArrow.SetActive(true);
+        if (rewindArrow != null) rewindArrow.SetActive(true);
         timeStopped = true;
         TimeStopped?.Invoke();
     }
     
     void OnRewindReleased()
     {
-        rewindArrow.SetActive(false);
+        if (rewindArrow != null) rewindArrow.SetActive(false);
         timeStopped = false;
         TimeStarted?.Invoke();
     }
 
     void Start()
     {
-        rewindArrow.SetActive(false);
+        if (rewindArrow != null) rewindArrow.SetActive(false);
 
         if (active)
         {
