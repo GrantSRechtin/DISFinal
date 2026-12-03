@@ -152,8 +152,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Protrude
   pressurePlate: {fileID: 1556619192}
-  direction: {x: 0, y: 1, z: 0}
-  amount: 15
+  direction: {x: 1, y: 0, z: 0}
+  amount: -3
   duration: 1
   protrudeSound: {fileID: 0}
 --- !u!65 &47325114
@@ -1533,6 +1533,10 @@ PrefabInstance:
     - target: {fileID: 1659528952071166468, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
       propertyPath: m_Name
       value: SimpleSinglePointDynamicGravitizable (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
+      propertyPath: m_Mass
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
       propertyPath: m_Constraints
@@ -3371,6 +3375,10 @@ PrefabInstance:
       value: SimpleSinglePointDynamicGravitizable (2)
       objectReference: {fileID: 0}
     - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
+      propertyPath: m_Mass
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
       propertyPath: m_Constraints
       value: 122
       objectReference: {fileID: 0}
@@ -3667,6 +3675,10 @@ PrefabInstance:
     - target: {fileID: 1659528952071166468, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
       propertyPath: m_Name
       value: SimpleSinglePointDynamicGravitizable (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
+      propertyPath: m_Mass
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
       propertyPath: m_Constraints
@@ -4029,8 +4041,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Protrude
   pressurePlate: {fileID: 316339178}
-  direction: {x: 0, y: 1, z: 0}
-  amount: 15
+  direction: {x: 1, y: 0, z: 0}
+  amount: -3
   duration: 1
   protrudeSound: {fileID: 0}
 --- !u!65 &1467272981
@@ -4369,6 +4381,10 @@ PrefabInstance:
       value: SimpleSinglePointDynamicGravitizable (5)
       objectReference: {fileID: 0}
     - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
+      propertyPath: m_Mass
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
       propertyPath: m_Constraints
       value: 122
       objectReference: {fileID: 0}
@@ -4451,6 +4467,10 @@ PrefabInstance:
     - target: {fileID: 1659528952071166468, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
       propertyPath: m_Name
       value: SimpleSinglePointDynamicGravitizable (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
+      propertyPath: m_Mass
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5168547020196277111, guid: b3b909fd57000ef4992f46d1c0db6554, type: 3}
       propertyPath: m_Constraints
@@ -4606,8 +4626,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Protrude
   pressurePlate: {fileID: 469806694}
-  direction: {x: 0, y: 1, z: 0}
-  amount: 15
+  direction: {x: 1, y: 0, z: 0}
+  amount: -3
   duration: 1
   protrudeSound: {fileID: 0}
 --- !u!65 &1809576901
@@ -5756,8 +5776,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Protrude
   pressurePlate: {fileID: 1963835791}
-  direction: {x: 0, y: 1, z: 0}
-  amount: 15
+  direction: {x: 1, y: 0, z: 0}
+  amount: -3
   duration: 1
   protrudeSound: {fileID: 0}
 --- !u!1660057539 &9223372036854775807

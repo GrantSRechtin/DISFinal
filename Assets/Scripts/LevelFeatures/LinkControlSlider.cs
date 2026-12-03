@@ -24,6 +24,7 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
     GameObject player;
     PlayerCamera playerCamera;
     PlayerActions playerActions;
+    PlayerInteract playerInteract;
     PlayerMovement playerMovement;
     Crosshair crosshair;
     Rigidbody rb;
@@ -65,6 +66,7 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
         playerCamera = FindFirstObjectByType<PlayerCamera>();
         playerActions = FindFirstObjectByType<PlayerActions>();
         playerMovement = FindFirstObjectByType<PlayerMovement>();
+        playerInteract = playerMovement.GetComponent<PlayerInteract>();
         crosshair = FindFirstObjectByType<Crosshair>();
 
         player = playerMovement.gameObject;
@@ -219,6 +221,7 @@ public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - 
     void StopUsing() // AI Assisted - Fully Understood
     {
         interacting = false;
+        playerInteract.ReleaseInteractible(this);
 
         // Let right click disable
         input.SelectPressed -= StartInteract;

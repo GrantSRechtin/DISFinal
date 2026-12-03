@@ -2090,6 +2090,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: GravityController
       objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot1Capabilities.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot1Capabilities.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot2Capabilities.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot2Capabilities.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot3Capabilities.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195560176097465932, guid: 78e2e27259269834b9dde97885670f66, type: 3}
+      propertyPath: 'startingSlot3Capabilities.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

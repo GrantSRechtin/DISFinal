@@ -2001,6 +2001,14 @@ PrefabInstance:
       propertyPath: 'slot2Unlocks.Array.data[1]'
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7980739417130467902, guid: 50fbced37cb8d54498d3bc3df6dfe878, type: 3}
+      propertyPath: 'slot3Unlocks.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7980739417130467902, guid: 50fbced37cb8d54498d3bc3df6dfe878, type: 3}
+      propertyPath: 'slot3Unlocks.Array.data[1]'
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8101,6 +8109,14 @@ PrefabInstance:
     - target: {fileID: 8206087151871064610, guid: e756c249dfb2c4342ba601aa38aa4814, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8635805582466074867, guid: e756c249dfb2c4342ba601aa38aa4814, type: 3}
+      propertyPath: 'startingSlot2Capabilities.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8635805582466074867, guid: e756c249dfb2c4342ba601aa38aa4814, type: 3}
+      propertyPath: 'startingSlot2Capabilities.Array.data[1]'
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

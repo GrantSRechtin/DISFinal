@@ -138,6 +138,14 @@ public class PlayerInteract : MonoBehaviour
         heldObject = null;
     }
 
+    public void ReleaseInteractible(IInteractible interactible)
+    {
+        if (heldObject != null && ReferenceEquals(heldObject.GetComponentInParent<IInteractible>(), interactible))
+        {
+            heldObject = null;
+        }
+    }
+
     void MoveObject()
     {
         heldObject.transform.rotation = prevRotation;
