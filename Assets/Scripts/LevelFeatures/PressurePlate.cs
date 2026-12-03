@@ -82,7 +82,7 @@ public class PressurePlate : MonoBehaviour
     IEnumerator MovePlateTo(Vector3 targetPosition, bool pressed)
     {
         Vector3 startPosition = plateToMove.position;
-        const float duration = 1f;
+        const float duration = 0.5f;
         float elapsed = 0f;
 
         while (elapsed < duration)
@@ -110,7 +110,7 @@ public class PressurePlate : MonoBehaviour
     {
         if (plateGrindingClip != null && SoundFXManager.instance != null)
         {
-            SoundFXManager.instance.PlayAttached(plateGrindingClip, transform, 0.8f);
+            SoundFXManager.instance.PlayAttached(plateGrindingClip, transform, 1f);
         }
     }
 }
