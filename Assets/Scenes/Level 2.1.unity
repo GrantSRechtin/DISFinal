@@ -3043,6 +3043,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spinney
       objectReference: {fileID: 0}
+    - target: {fileID: 1805632447140353889, guid: 838a448b5fea37d449506f14464928c9, type: 3}
+      propertyPath: m_TagString
+      value: Environment
+      objectReference: {fileID: 0}
     - target: {fileID: 3518297879434158564, guid: 838a448b5fea37d449506f14464928c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.25

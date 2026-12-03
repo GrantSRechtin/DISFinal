@@ -16,7 +16,9 @@ public static class Utils
     {
         if (isHolding) return null;
         if (!Physics.Raycast(rayOrigin.position, rayOrigin.forward, out RaycastHit hit, maxDistance)) return null;
-        return hit.collider.GetComponentInParent<IHoldable>();
+        IHoldable holdable = hit.collider.GetComponentInParent<IHoldable>();
+        if (holdable is Component component && component.CompareTag("Environment")) return null;
+        return holdable;
     }
 
     public static IInteractible RaycastForInteractible(Transform rayOrigin, bool isHolding = false, float maxDistance = Mathf.Infinity)
