@@ -12,12 +12,6 @@ public class OutlineHighlight : MonoBehaviour // Riley
     void Awake()
     {
         whiteOutlineLayer = LayerMask.NameToLayer(WhiteOutlineLayerName);
-        if (whiteOutlineLayer < 0)
-        {
-            Debug.LogError($"The '{WhiteOutlineLayerName}' layer is not configured.", this);
-            enabled = false;
-            return;
-        }
 
         highlightedTransforms = GetComponentsInChildren<Transform>(true);
         originalLayers = new int[highlightedTransforms.Length];

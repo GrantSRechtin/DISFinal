@@ -1,38 +1,19 @@
 using System.Collections;
 using UnityEngine;
 
-public class DoorOpen : MonoBehaviour // Riley
+public class DoorOpen : MonoBehaviour 
+//Mostly handwritten with some AI help with coroutine interruption and some restructuring
 {
     [SerializeField] bool isEntrance;
     [SerializeField] private PressurePlate activationObject;
     [SerializeField] private VoiceoverTrigger activationVoiceoverTrigger;
     [SerializeField] private GameObject barrierAndTrigger;
-    [SerializeField] private AudioClip stoneGrindingClip;
+    [SerializeField] private AudioClip doorOpenSound;
 
     private const float OpenOffset = 4.7f;
     private Vector3 closedPosition;
     private Coroutine movementCoroutine;
     private Collider barrierCollider;
-
-    void Awake()
-    {
-        if (barrierAndTrigger != null)
-        {
-            barrierCollider = barrierAndTrigger.GetComponent<Collider>();
-        }
-
-        if (!isEntrance)
-        {
-            if (barrierCollider == null)
-            {
-                Debug.LogError("Exit doors require a barrier with a Collider.", this);
-            }
-            else
-            {
-                barrierCollider.isTrigger = false;
-            }
-        }
-    }
 
     void Start()
     {
@@ -47,11 +28,6 @@ public class DoorOpen : MonoBehaviour // Riley
 
         bool hasActivationObject = activationObject != null;
         bool hasVoiceoverTrigger = activationVoiceoverTrigger != null;
-        if (hasActivationObject == hasVoiceoverTrigger)
-        {
-            Debug.LogError("Assign exactly one door activation source.", this);
-            return;
-        }
 
         if (hasActivationObject)
         {
@@ -90,9 +66,9 @@ public class DoorOpen : MonoBehaviour // Riley
 
     void PlayDoorSound()
     {
-        if (stoneGrindingClip != null && SoundFXManager.instance != null)
+        if (doorOpenSound != null && SoundFXManager.instance != null)
         {
-            SoundFXManager.instance.PlayAttached(stoneGrindingClip, transform);
+            SoundFXManager.instance.PlayAttached(doorOpenSound, transform);
         }
     }
 

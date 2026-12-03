@@ -11,11 +11,6 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
     GravityController gravityController;
 
     static readonly Color32 MixedPoolColor = new(128, 128, 255, 255);
-    const string WhiteOutlineLayerName = "Outlined";
-    const string CyanOutlineLayerName = "OutlineCyan";
-    const string MagentaOutlineLayerName = "OutlineMagenta";
-    const string YellowOutlineLayerName = "OutlineYellow";
-    const string MixedOutlineLayerName = "OutlineMixed";
     const int WhiteOutlineLayer = 6;
     const int CyanOutlineLayer = 7;
     const int MagentaOutlineLayer = 8;
@@ -52,12 +47,6 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
         originalLayers = new int[highlightedTransforms.Length];
         for (int i = 0; i < highlightedTransforms.Length; i++)
             originalLayers[i] = highlightedTransforms[i].gameObject.layer;
-
-        ValidateOutlineLayer(WhiteOutlineLayerName, WhiteOutlineLayer);
-        ValidateOutlineLayer(CyanOutlineLayerName, CyanOutlineLayer);
-        ValidateOutlineLayer(MagentaOutlineLayerName, MagentaOutlineLayer);
-        ValidateOutlineLayer(YellowOutlineLayerName, YellowOutlineLayer);
-        ValidateOutlineLayer(MixedOutlineLayerName, MixedOutlineLayer);
 
         Anchors[0] = transform.position;
         Anchors[1] = transform.position;
@@ -216,13 +205,7 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
         }
     }
 
-    void ValidateOutlineLayer(string layerName, int expectedLayer) // Riley
-    {
-        if (LayerMask.NameToLayer(layerName) != expectedLayer)
-            Debug.LogError($"The '{layerName}' layer must be configured as layer {expectedLayer} for the outline pass.", this);
-    }
-
-    int GetOutlineLayer(Color color) // Riley
+    int GetOutlineLayer(Color color) // AI assisted but fully understood 
     {
         Color32 color32 = color;
         if (color32.r == 255 && color32.g == 255 && color32.b == 255)
@@ -235,8 +218,6 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
             return YellowOutlineLayer;
         if (color32.r == MixedPoolColor.r && color32.g == MixedPoolColor.g && color32.b == MixedPoolColor.b)
             return MixedOutlineLayer;
-
-        Debug.LogError($"No outline render layer is configured for color {color}.", this);
         return WhiteOutlineLayer;
     }
 
