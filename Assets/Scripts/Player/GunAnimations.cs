@@ -13,6 +13,7 @@ public class GunAnimations : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] GameObject[] cartridges;
+    [SerializeField] GameObject dial;
 
     GravityController gc;
     Transform[] cartridgeBodies;
@@ -94,6 +95,8 @@ public class GunAnimations : MonoBehaviour
             Color newColor = active ? linkColor : Color.white;
             UpdateCartridgeColor(i, newColor, gc.gravLinks[i].linkControllable);
         }
+
+        dial.SetActive(gc.gravLinks[0].modeControllable);
     }
 
     void UpdateCartridgeColor(int linkNum, Color color, bool enabled)

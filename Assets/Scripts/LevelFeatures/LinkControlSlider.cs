@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,8 +9,9 @@ public class LinkControlSlider : RewindableBase, IInteractible
     [SerializeField] int linkNum;
 
     [SerializeField] GameObject slider;
-
     [SerializeField] GameObject frame;
+    [SerializeField] GameObject frontBlock;
+    [SerializeField] GameObject backBlock;
 
     [SerializeField] Transform playerPosition;
     [SerializeField] Transform cameraPosition;
@@ -95,6 +97,14 @@ public class LinkControlSlider : RewindableBase, IInteractible
         base.OnDisable();
 
         gc.GravLinksChanged -= OnGravLinksChanged;
+    }
+
+    void Start()
+    {
+        Color color = gc.gravLinks[linkNum].style.color;
+
+        frontBlock.GetComponent<Renderer>().material.color = color;
+        backBlock.GetComponent<Renderer>().material.color = color;
     }
 
     void Update()
