@@ -1,10 +1,10 @@
-//AI Generated Code file with Copilot in VSCode.
+
 
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class PauseMenuSettings : MonoBehaviour // Riley
+public class PauseMenuSettings : MonoBehaviour //AI Generated Code file with Copilot in VSCode.
 {
     [Header("Settings Sliders")]
     [SerializeField] private Slider sensitivitySlider;
