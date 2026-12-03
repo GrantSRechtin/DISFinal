@@ -1045,7 +1045,7 @@ PrefabInstance:
     - target: {fileID: 5672709698933355499, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
       propertyPath: voiceoverClip
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8300000, guid: b07494f54826e433ba9e8664d0951263, type: 3}
     - target: {fileID: 8545723683774133627, guid: 7127e65c99b624015afc019e2e0d2f90, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.9911957
