@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnitySceneManager = UnityEngine.SceneManagement.SceneManager;
 
-public class StartButton : MonoBehaviour
+public class StartButton : MonoBehaviour // Riley
 {
     bool isLoadingScene;
 

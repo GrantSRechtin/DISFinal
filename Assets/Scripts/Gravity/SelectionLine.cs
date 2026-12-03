@@ -101,7 +101,8 @@ public class SelectionLine : RewindableBase
         UpdateColor();
     }
 
-    void UpdateColor()
+    // Opacity of line as length increases
+    void UpdateColor() // AI Assisted - Mostly Understood
     {
         float maxDistance = Mathf.Max(GravityController.Instance.maxLinkDistance, Mathf.Epsilon);
         float ratio = Mathf.Clamp01(length / maxDistance);

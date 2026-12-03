@@ -111,7 +111,7 @@ public class PlayerMovement : RewindableBase
         jumpRequested = false;
     }
 
-    private void ApplyMovement()
+    private void ApplyMovement() // AI Assisted - Somewhat Understood
     {
         // current version is ai
         Vector2 moveInput = Vector2.ClampMagnitude(input.Move, 1f);

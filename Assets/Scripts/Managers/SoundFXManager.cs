@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class SoundFXManager : MonoBehaviour
+public class SoundFXManager : MonoBehaviour // Riley
 {
     public static SoundFXManager instance;
 

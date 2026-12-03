@@ -48,7 +48,7 @@ public class PlayerInputHandler : MonoBehaviour
         }
     }
     
-    void Awake()
+    void Awake() // AI Assisted - Fully Understood
     {
         if (_instance != null && _instance != this)
         {
@@ -81,7 +81,7 @@ public class PlayerInputHandler : MonoBehaviour
             _instance = null;
     }
 
-    void OnEnable()
+    void OnEnable() // AI Assisted - Fully Understood
     {
         jumpAction.performed              += OnJumpPerformed;
         interactAction.performed          += OnInteractPerformed;
@@ -98,7 +98,7 @@ public class PlayerInputHandler : MonoBehaviour
         rewindAction.canceled             += OnRewindReleased;
     }
 
-    void OnDisable()
+    void OnDisable() // AI Assisted - Fully Understood
     {
         jumpAction.performed              -= OnJumpPerformed;
         interactAction.performed          -= OnInteractPerformed;
@@ -118,12 +118,13 @@ public class PlayerInputHandler : MonoBehaviour
         Look = Vector2.zero;
     }
 
-    void Update()
+    void Update() // AI Assisted - Mostly Understood
     {
         Move = moveAction.ReadValue<Vector2>();
         Look = lookAction.ReadValue<Vector2>();
     }
 
+    // AI Assisted From Here - Fully Understood
     void OnJumpPerformed(InputAction.CallbackContext _)            => JumpPressed?.Invoke();
     void OnInteractPerformed(InputAction.CallbackContext _)        => InteractPressed?.Invoke();
     void OnInteractReleased(InputAction.CallbackContext _)         => InteractReleased?.Invoke();

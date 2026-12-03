@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PauseMenuController : MonoBehaviour
+public class PauseMenuController : MonoBehaviour // Riley
 {
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject crosshair;

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class OutlineHighlight : MonoBehaviour
+public class OutlineHighlight : MonoBehaviour // Riley
 {
     const string WhiteOutlineLayerName = "Outlined";
 

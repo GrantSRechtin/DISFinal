@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerMovement), typeof(Rigidbody))]
-public class Footsteps : MonoBehaviour
+public class Footsteps : MonoBehaviour // Riley
 {
     [SerializeField] AudioClip[] footstepSounds;
     [SerializeField, Min(0.1f)] float distancePerStep = 1.5f;

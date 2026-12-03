@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class Protrude : MonoBehaviour
+public class Protrude : MonoBehaviour // Riley
 {
     [SerializeField] PressurePlate pressurePlate;
     [SerializeField] Vector3 direction = Vector3.up;

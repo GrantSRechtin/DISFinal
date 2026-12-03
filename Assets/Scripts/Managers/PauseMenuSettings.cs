@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class PauseMenuSettings : MonoBehaviour
+public class PauseMenuSettings : MonoBehaviour // Riley
 {
     [Header("Settings Sliders")]
     [SerializeField] private Slider sensitivitySlider;

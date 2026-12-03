@@ -8,7 +8,7 @@ public class GravityController : RewindableBase
     private static GravityController _instance;
 
     // 
-    public static GravityController Instance
+    public static GravityController Instance // AI Assisted - Mostly Understood
     {
         get
         {

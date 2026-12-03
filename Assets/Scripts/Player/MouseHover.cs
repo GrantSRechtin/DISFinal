@@ -95,6 +95,8 @@ public class MouseHover : MonoBehaviour
         if (hoveredGravitizable != null)
             hoveredGravitizable.SetFrame(Color.white, true);
 
+        // AI Assisted From Here - Riley
+
         OutlineHighlight outlineHighlight = Utils.RaycastForOutlineHighlight(
             transform,
             isHolding: PlayerInteract.IsHolding,

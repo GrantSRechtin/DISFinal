@@ -35,7 +35,7 @@ public class DynamicGravitizable : SingleAnchorGravitizable, IHoldable
 
     // ---------------- Physics ----------------
 
-    Vector3 RotationAlignmentTorque()
+    Vector3 RotationAlignmentTorque() // AI Assisted - Mostly Understood
     {
         Vector3 eulerAngles = rb.rotation.eulerAngles;
         Quaternion targetRotation = Quaternion.Euler(
@@ -64,12 +64,12 @@ public class DynamicGravitizable : SingleAnchorGravitizable, IHoldable
         {
             Vector3 anchor = Partners[linkNum].GetAnchor(linkNum);
             GravityMode mode = Modes[linkNum];
-            totalForce += CalculateForceSimple(anchor, mode);
+            totalForce += CalculateForce(anchor, mode);
         }
         return totalForce; 
     }
 
-    Vector3 CalculateForceSimple(Vector3 targetPosition, GravityMode mode)
+    Vector3 CalculateForce(Vector3 targetPosition, GravityMode mode)
     {
         Vector3 direction = targetPosition - transform.position;
 

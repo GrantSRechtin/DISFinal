@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-public class OutlineColorRendererFeature : ScriptableRendererFeature
+public class OutlineColorRendererFeature : ScriptableRendererFeature // Riley
 {
     [Serializable]
     public class OutlinePassSettings

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnitySceneManager = UnityEngine.SceneManagement.SceneManager;
 
 [RequireComponent(typeof(Collider))]
-public class NextLevelTrigger : MonoBehaviour
+public class NextLevelTrigger : MonoBehaviour // Riley
 {
     private bool isLoadingScene;
 

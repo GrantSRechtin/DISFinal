@@ -216,13 +216,13 @@ public class GravitizableBase : RewindableBase, IGravitizable, IRewindable
         }
     }
 
-    void ValidateOutlineLayer(string layerName, int expectedLayer)
+    void ValidateOutlineLayer(string layerName, int expectedLayer) // Riley
     {
         if (LayerMask.NameToLayer(layerName) != expectedLayer)
             Debug.LogError($"The '{layerName}' layer must be configured as layer {expectedLayer} for the outline pass.", this);
     }
 
-    int GetOutlineLayer(Color color)
+    int GetOutlineLayer(Color color) // Riley
     {
         Color32 color32 = color;
         if (color32.r == 255 && color32.g == 255 && color32.b == 255)

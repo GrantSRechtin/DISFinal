@@ -1,9 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
-public class DoorOpen : MonoBehaviour
+public class DoorOpen : MonoBehaviour // Riley
 {
-    
     [SerializeField] bool isEntrance;
     [SerializeField] private PressurePlate activationObject;
     [SerializeField] private VoiceoverTrigger activationVoiceoverTrigger;

@@ -116,7 +116,7 @@ public class GunAnimations : MonoBehaviour
         }
     }
 
-    public void UpdateCartridgeSize(int linkNum)
+    public void UpdateCartridgeSize(int linkNum) // AI Assisted - Mostly Understood
     {
         Transform body = cartridgeBodies[linkNum];
         if (body == null) return;
@@ -138,7 +138,7 @@ public class GunAnimations : MonoBehaviour
         body.localPosition = bodyInitialPositions[linkNum] + parentAxis * ((1 - sizeRatio) * minExtent);
     }
 
-    void CacheCartridgeBodies()
+    void CacheCartridgeBodies() // AI Assisted - Mostly Understood
     {
         int count = cartridges.Length;
         cartridgeBodies = new Transform[count];

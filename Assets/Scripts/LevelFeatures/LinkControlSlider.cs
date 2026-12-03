@@ -4,7 +4,7 @@ using UnityEngine;
 
 // De AI / Simplify a bit
 
-public class LinkControlSlider : RewindableBase, IInteractible
+public class LinkControlSlider : RewindableBase, IInteractible // AI Assisted - Mostly Understood
 {
     [SerializeField] int linkNum;
 
@@ -75,7 +75,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
         sliderTargetPosition = slider.transform.localPosition;
     }
 
-    protected override void OnEnable()
+    protected override void OnEnable() 
     {
         base.OnEnable();
         if (interacting && input != null)
@@ -107,7 +107,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
         backBlock.GetComponent<Renderer>().material.color = color;
     }
 
-    void Update()
+    void Update() // AI Assisted - Somewhat Understood
     {
         if (slider != null)
         {
@@ -168,7 +168,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
         }
     }
 
-    public void StartInteract()
+    public void StartInteract() 
     {
         if (!interacting) StartUsing();
         else StopUsing();
@@ -176,7 +176,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
 
     public bool EndInteract() => true;
 
-    void StartUsing()
+    void StartUsing() // AI Assisted - Fully Understood
     {
         interacting = true;
 
@@ -213,7 +213,7 @@ public class LinkControlSlider : RewindableBase, IInteractible
         input.GravityReleasePerformed += OnGravityRelease;
     }
 
-    void StopUsing()
+    void StopUsing() // AI Assisted - Fully Understood
     {
         interacting = false;
 
@@ -282,19 +282,19 @@ public class LinkControlSlider : RewindableBase, IInteractible
         gc.SetLinkMode(linkNum, GravityMode.None);
     }
 
-    void GravityControlSwitch(float direction)
+    void GravityControlSwitch(float direction) 
     {
         if (gc.multiselect) gc.SetLinkMode(linkNum, direction > 0f ? GravityMode.Push : GravityMode.Pull);
         else gc.SetLinkMode(linkNum, direction > 0f ? GravityMode.Push : GravityMode.Pull);
     }
 
-    IEnumerator InstaSwapDelay()
+    IEnumerator InstaSwapDelay() 
     {
         yield return new WaitForSeconds(0.1f);
         canInstaSwap = true;
     }
 
-    void SetSliderMode(GravityMode mode)
+    void SetSliderMode(GravityMode mode) // AI Assisted - Fully Understood
     {
         if (slider == null) return;
 
@@ -311,13 +311,13 @@ public class LinkControlSlider : RewindableBase, IInteractible
             sliderBasePosition.z);
     }
 
-    void OnGravLinksChanged()
+    void OnGravLinksChanged() 
     {
         if (gc != null && linkNum >= 0 && linkNum < gc.gravLinks.Length)
             SetSliderMode(gc.gravLinks[linkNum].mode);
     }
 
-    public override void OnStoreTimestep()
+    public override void OnStoreTimestep() 
     {
         if (slider != null)
             sliderTimesteps.Add(slider.transform.localPosition);
